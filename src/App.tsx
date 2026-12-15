@@ -1,0 +1,129 @@
+import { useCallback, useRef, useState } from 'react';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { Services } from './components/Services';
+import { Doctor } from './components/Doctor';
+import { WhyUs } from './components/WhyUs';
+import { Reviews } from './components/Reviews';
+import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
+import { AppointmentModal } from './components/AppointmentModal';
+import { useLenis } from './hooks/useLenis';
+import { useReducedMotion } from './hooks/useReducedMotion';
+import { useScrollTimeline } from './hooks/useScrollTimeline';
+
+export function App() {
+  const reducedMotion = useReducedMotion();
+  const scrollVelocityRef = useRef(0);
+
+  const [modalOpen, setModalOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState<string>('');
+
+  const handleVelocity = useCallback((velocity: number) => {
+    scrollVelocityRef.current = velocity;
+  }, []);
+
+  const lenisRef = useLenis({
+    disabled: reducedMotion,
+    onVelocity: handleVelocity,
+  });
+
+  useScrollTimeline({ reducedMotion });
+
+  const scrollToSection = useCallback(
+    (href: string) => {
+      if (href === '#home') {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
+        return;
+      }
+
+      const target = document.querySelector<HTMLElement>(href);
+      if (!target) return;
+
+      const header = document.querySelector<HTMLElement>('header');
+      const headerHeight = header ? header.getBoundingClientRect().height : 80;
+      const targetTop = Math.max(
+        0,
+        target.getBoundingClientRect().top + window.scrollY - headerHeight
+      );
+
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(targetTop);
+      } else {
+        window.scrollTo({
+          top: targetTop,
+          behavior: reducedMotion ? 'auto' : 'smooth',
+        });
+      }
+    },
+    [lenisRef, reducedMotion]
+  );
+
+  const openBookingModal = useCallback((serviceTitle = '') => {
+    setSelectedService(serviceTitle);
+    setModalOpen(true);
+  }, []);
+
+  return (
+    <div className="relative min-h-screen">
+      {/* Skip to content link for keyboard accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[90] focus:rounded-full focus:bg-[#7CB342] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
+      {/* Top Sticky Pill Navbar (Hero rounded card sits cleanly below it) */}
+      <Navbar
+        onBookClick={() => openBookingModal()}
+        onNavigate={scrollToSection}
+      />
+
+      {/* Main Content */}
+      <main id="main-content">
+        <Hero
+          onBookClick={() => openBookingModal()}
+          reducedMotion={reducedMotion}
+        />
+
+        <Services
+          onSelectService={(title) => openBookingModal(title)}
+          reducedMotion={reducedMotion}
+        />
+
+        <Doctor
+          onBookClick={() => openBookingModal('Dental Consultation')}
+          reducedMotion={reducedMotion}
+        />
+
+        <WhyUs reducedMotion={reducedMotion} />
+
+        <Reviews
+          scrollVelocityRef={scrollVelocityRef}
+          reducedMotion={reducedMotion}
+        />
+
+        <Contact
+          onBookClick={() => openBookingModal()}
+          reducedMotion={reducedMotion}
+        />
+      </main>
+
+      <Footer onNavigate={scrollToSection} />
+
+      {/* WhatsApp Appointment Modal */}
+      <AppointmentModal
+        isOpen={modalOpen}
+        initialService={selectedService}
+        onClose={() => setModalOpen(false)}
+      />
+    </div>
+  );
+}
+
+export default App;
