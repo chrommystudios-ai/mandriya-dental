@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { CLINIC_CONFIG } from '../data/config';
 import { IconArrowUpRight } from './PremiumIcons';
+import { DoctorWaveBackdrop } from './VisualAssets';
 
 interface DoctorProps {
   onBookClick: () => void;
@@ -38,9 +39,10 @@ export const Doctor: React.FC<DoctorProps> = ({ onBookClick, reducedMotion }) =>
     <section
       id="doctor"
       aria-labelledby="doctor-heading"
-      className="bg-[#FAFBF7] py-32"
+      className="relative overflow-hidden bg-[#FAFBF7] py-32"
     >
-      <div className="mx-auto max-w-[1320px] px-6 sm:px-8">
+      <DoctorWaveBackdrop />
+      <div className="relative z-10 mx-auto max-w-[1320px] px-6 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 min-[900px]:grid-cols-12 min-[900px]:gap-16">
           {/* Left: Tall 4:5 Portrait Frame with 16px Green Offset Outline */}
           <motion.div
@@ -62,7 +64,7 @@ export const Doctor: React.FC<DoctorProps> = ({ onBookClick, reducedMotion }) =>
                 />
 
                 {/* Portrait Slot */}
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-white">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-[0_24px_60px_-20px_rgba(62,107,28,0.18)]">
                   <motion.div
                     initial={reducedMotion ? false : { scale: 1.03 }}
                     whileInView={{ scale: 1 }}

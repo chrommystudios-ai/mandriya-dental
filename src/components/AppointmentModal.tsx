@@ -668,7 +668,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     animate="visible"
                     className="mt-6 space-y-4"
                   >
-              <motion.div variants={formItemVariants} className="relative z-20 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <motion.div variants={formItemVariants} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="appt-name"

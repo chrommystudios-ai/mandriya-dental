@@ -596,3 +596,177 @@ export const BotanicalGreenBackdrop: React.FC<{ className?: string }> = ({
     </div>
   );
 };
+
+/**
+ * Soft pale-sage and silk-white layered wave backdrop for the Doctor section.
+ */
+export const DoctorWaveBackdrop: React.FC<{ className?: string }> = ({
+  className = '',
+}) => {
+  const uid = useId().replace(/:/g, '');
+  const canvasGrad = `doc-canvas-${uid}`;
+  const glowLeft = `doc-glow-left-${uid}`;
+  const glowRight = `doc-glow-right-${uid}`;
+  const topLeftWave = `doc-tl-wave-${uid}`;
+  const topLeftFold = `doc-tl-fold-${uid}`;
+  const leftSweep = `doc-left-sweep-${uid}`;
+  const bottomLeftFold = `doc-bl-fold-${uid}`;
+  const topRightWave = `doc-tr-wave-${uid}`;
+  const bottomRightA = `doc-br-a-${uid}`;
+  const bottomRightB = `doc-br-b-${uid}`;
+  const crestStroke = `doc-crest-${uid}`;
+  const softBlur = `doc-blur-${uid}`;
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+    >
+      <svg
+        viewBox="0 0 1440 760"
+        preserveAspectRatio="none"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-full w-full"
+      >
+        <defs>
+          <linearGradient id={canvasGrad} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F5F9EF" />
+            <stop offset="45%" stopColor="#FAFBF7" />
+            <stop offset="100%" stopColor="#F4F9EC" />
+          </linearGradient>
+
+          <radialGradient id={glowLeft} cx="12%" cy="22%" r="45%">
+            <stop offset="0%" stopColor="#DDF0C6" stopOpacity="0.62" />
+            <stop offset="55%" stopColor="#EEF7E3" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#FAFBF7" stopOpacity="0" />
+          </radialGradient>
+
+          <radialGradient id={glowRight} cx="88%" cy="65%" r="48%">
+            <stop offset="0%" stopColor="#D6ECB9" stopOpacity="0.65" />
+            <stop offset="52%" stopColor="#EAF5DC" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#FAFBF7" stopOpacity="0" />
+          </radialGradient>
+
+          <linearGradient id={topLeftWave} x1="0%" y1="0%" x2="78%" y2="85%">
+            <stop offset="0%" stopColor="#CFE7B1" stopOpacity="0.52" />
+            <stop offset="52%" stopColor="#EBF5DF" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
+
+          <linearGradient id={topLeftFold} x1="0%" y1="5%" x2="85%" y2="85%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.9" />
+            <stop offset="55%" stopColor="#E8F4D9" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#C5E1A5" stopOpacity="0.25" />
+          </linearGradient>
+
+          <linearGradient id={leftSweep} x1="0%" y1="35%" x2="85%" y2="90%">
+            <stop offset="0%" stopColor="#DFEFCC" stopOpacity="0.55" />
+            <stop offset="58%" stopColor="#F3F9EC" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#FAFBF7" stopOpacity="0" />
+          </linearGradient>
+
+          <linearGradient id={bottomLeftFold} x1="0%" y1="75%" x2="80%" y2="100%">
+            <stop offset="0%" stopColor="#D2E8B8" stopOpacity="0.45" />
+            <stop offset="65%" stopColor="#EFF7E5" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#FAFBF7" stopOpacity="0" />
+          </linearGradient>
+
+          <linearGradient id={topRightWave} x1="85%" y1="0%" x2="35%" y2="85%">
+            <stop offset="0%" stopColor="#D6ECBA" stopOpacity="0.55" />
+            <stop offset="55%" stopColor="#EDF6E1" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
+
+          <linearGradient id={bottomRightA} x1="35%" y1="90%" x2="98%" y2="25%">
+            <stop offset="0%" stopColor="#F8FCF3" stopOpacity="0.15" />
+            <stop offset="45%" stopColor="#E6F3D5" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="#C9E3AA" stopOpacity="0.62" />
+          </linearGradient>
+
+          <linearGradient id={bottomRightB} x1="30%" y1="95%" x2="100%" y2="35%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.85" />
+            <stop offset="55%" stopColor="#ECF6DF" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#CBE4AD" stopOpacity="0.52" />
+          </linearGradient>
+
+          <linearGradient id={crestStroke} x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.1" />
+            <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.35" />
+          </linearGradient>
+
+          <filter id={softBlur} x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="14" />
+          </filter>
+        </defs>
+
+        <rect width="1440" height="760" fill={`url(#${canvasGrad})`} />
+        <rect width="1440" height="760" fill={`url(#${glowLeft})`} />
+        <rect width="1440" height="760" fill={`url(#${glowRight})`} />
+
+        <path
+          d="M-40,-20 L510,-20 C380,105 265,145 160,225 C70,295 25,365 -40,435 Z"
+          fill={`url(#${topLeftWave})`}
+        />
+        <path
+          d="M-40,145 C85,118 190,55 305,-20 L435,-20 C320,98 205,190 95,252 C32,288 -8,312 -40,340 Z"
+          fill={`url(#${topLeftFold})`}
+        />
+        <path
+          d="M-40,145 C85,118 190,55 305,-20"
+          stroke={`url(#${crestStroke})`}
+          strokeWidth="3"
+          fill="none"
+        />
+
+        <path
+          d="M-40,295 C80,360 125,480 230,600 C310,692 455,750 640,780 L-40,780 Z"
+          fill={`url(#${leftSweep})`}
+        />
+        <path
+          d="M-40,515 C115,570 215,658 380,780 L-40,780 Z"
+          fill={`url(#${bottomLeftFold})`}
+        />
+
+        <path
+          d="M1040,-20 L1480,-20 L1480,520 C1380,430 1285,350 1235,230 C1190,122 1135,38 1040,-20 Z"
+          fill={`url(#${topRightWave})`}
+        />
+
+        <path
+          d="M610,780 C820,705 985,595 1170,512 C1310,450 1405,388 1480,320 L1480,780 Z"
+          fill={`url(#${bottomRightA})`}
+        />
+        <path
+          d="M610,780 C820,705 985,595 1170,512 C1310,450 1405,388 1480,320"
+          stroke={`url(#${crestStroke})`}
+          strokeWidth="3.5"
+          fill="none"
+        />
+
+        <path
+          d="M875,780 C1040,695 1185,632 1320,570 C1395,535 1445,495 1480,455"
+          stroke="#9CCC65"
+          strokeOpacity="0.22"
+          strokeWidth="16"
+          filter={`url(#${softBlur})`}
+          fill="none"
+        />
+        <path
+          d="M875,780 C1040,695 1185,632 1320,570 C1395,535 1445,495 1480,455 L1480,780 Z"
+          fill={`url(#${bottomRightB})`}
+        />
+        <path
+          d="M875,780 C1040,695 1185,632 1320,570 C1395,535 1445,495 1480,455"
+          stroke={`url(#${crestStroke})`}
+          strokeWidth="2.5"
+          fill="none"
+        />
+      </svg>
+
+      <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F7FBF3]/85 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F7FBF3]/85 to-transparent" />
+    </div>
+  );
+};

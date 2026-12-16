@@ -36,6 +36,7 @@ export function useLenis({ disabled = false, onVelocity }: UseLenisOptions = {})
 
     gsap.ticker.add(tickerFn);
     gsap.ticker.lagSmoothing(0);
+    ScrollTrigger.refresh();
 
     return () => {
       gsap.ticker.remove(tickerFn);

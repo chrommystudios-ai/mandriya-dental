@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { QualityStatement } from './components/QualityStatement';
 import { Services } from './components/Services';
 import { Doctor } from './components/Doctor';
 import { WhyUs } from './components/WhyUs';
@@ -100,6 +101,8 @@ export function App() {
           onBookClick={() => openBookingModal()}
           reducedMotion={reducedMotion}
         />
+
+        <QualityStatement />
 
         <Services
           onSelectService={(title) => openBookingModal(title)}

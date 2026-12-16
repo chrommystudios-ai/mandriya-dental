@@ -55,6 +55,18 @@ export const Services: React.FC<ServicesProps> = ({
         if (!track || !pinWrap || !scrollWrap) return;
 
         const cards = gsap.utils.toArray<HTMLElement>('.service-card-item', track);
+        let centerOffset = window.innerWidth / 2;
+        let tiltRange = window.innerWidth * 0.45;
+        let trackBaseLeft = 0;
+        let cardCenters: number[] = [];
+        const prevTransforms = new Array<string>(cards.length).fill('');
+
+        const measureCards = () => {
+          centerOffset = window.innerWidth / 2;
+          tiltRange = window.innerWidth * 0.45;
+          trackBaseLeft = scrollWrap.getBoundingClientRect().left + track.offsetLeft;
+          cardCenters = cards.map((card) => card.offsetLeft + card.offsetWidth / 2);
+        };
 
         const getScrollAmount = () => {
           const totalWidth = track.scrollWidth;
@@ -63,36 +75,53 @@ export const Services: React.FC<ServicesProps> = ({
         };
 
         const updateCardTilts = () => {
-          const centerX = window.innerWidth / 2;
-          cards.forEach((card) => {
-            const rect = card.getBoundingClientRect();
-            const cardCenter = rect.left + rect.width / 2;
-            const norm = Math.max(-1, Math.min(1, (cardCenter - centerX) / (window.innerWidth * 0.45)));
-            // Tilts 3deg away from center and straightens to 0deg right at center
-            const angle = norm * 3.2;
-            const yOffset = Math.abs(norm) * 14;
-            gsap.set(card, {
-              rotation: angle,
-              y: yOffset,
-            });
-          });
+          const trackX = (gsap.getProperty(track, 'x') as number) || 0;
+          const baseX = trackBaseLeft + trackX;
+          for (let i = 0; i < cards.length; i++) {
+            const cardCenter = baseX + cardCenters[i];
+            const norm = Math.max(-1, Math.min(1, (cardCenter - centerOffset) / tiltRange));
+            // Tilts 3.2deg away from center and straightens to 0deg right at center
+            const angle = Math.round(norm * 320) / 100;
+            const yOffset = Math.round(Math.abs(norm) * 140) / 10;
+            const key = `${angle}|${yOffset}`;
+            if (prevTransforms[i] !== key) {
+              prevTransforms[i] = key;
+              cards[i].style.transform = `translate3d(0, ${yOffset}px, 0) rotate(${angle}deg)`;
+            }
+          }
         };
 
+        measureCards();
         updateCardTilts();
 
-        gsap.to(track, {
+        const tween = gsap.to(track, {
           x: () => -getScrollAmount(),
           ease: 'none',
+          force3D: true,
+          onUpdate: updateCardTilts,
           scrollTrigger: {
             trigger: pinWrap,
             start: 'top top',
-            end: () => `+=${getScrollAmount() * 1.15}`,
+            end: () => `+=${getScrollAmount()}`,
             pin: true,
-            scrub: 0.75,
+            scrub: 0.08,
+            anticipatePin: 1,
+            fastScrollEnd: true,
             invalidateOnRefresh: true,
-            onUpdate: updateCardTilts,
+            onRefresh: () => {
+              measureCards();
+              updateCardTilts();
+            },
           },
         });
+
+        return () => {
+          tween.scrollTrigger?.kill();
+          tween.kill();
+          cards.forEach((card) => {
+            card.style.transform = '';
+          });
+        };
       });
     }, sectionRef);
 
@@ -104,7 +133,8 @@ export const Services: React.FC<ServicesProps> = ({
     return (
       <article
         key={service.id}
-        className="service-card-item group relative flex h-[430px] w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] border border-white/90 bg-white shadow-[0_22px_48px_-12px_rgba(22,50,8,0.36),0_8px_18px_-6px_rgba(36,74,14,0.22)] transition-shadow duration-300 hover:shadow-[0_28px_56px_-12px_rgba(18,44,6,0.44),0_12px_24px_-6px_rgba(32,68,12,0.26)] sm:h-[450px] sm:w-[335px] lg:h-[446px] lg:w-[355px] xl:h-[466px] xl:w-[365px]"
+        style={{ contain: 'layout style paint' }}
+        className="service-card-item group relative flex h-[430px] w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] border border-white/90 bg-white shadow-[0_22px_48px_-12px_rgba(22,50,8,0.36),0_8px_18px_-6px_rgba(36,74,14,0.22)] will-change-transform transition-shadow duration-300 hover:shadow-[0_28px_56px_-12px_rgba(18,44,6,0.44),0_12px_24px_-6px_rgba(32,68,12,0.26)] sm:h-[450px] sm:w-[335px] lg:h-[446px] lg:w-[355px] xl:h-[466px] xl:w-[365px]"
       >
         {/* Top Text Content */}
         <div className="relative z-10 min-h-[134px] px-6 pt-5 pb-2 sm:min-h-[142px]">
@@ -128,7 +158,7 @@ export const Services: React.FC<ServicesProps> = ({
             className={`h-full w-full object-cover ${
               service.imagePosition ?? 'object-center'
             }`}
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
 
@@ -191,11 +221,11 @@ export const Services: React.FC<ServicesProps> = ({
       id="services"
       ref={sectionRef}
       aria-labelledby="services-heading"
-      className="relative py-20 lg:py-0"
+      className="relative pt-8 pb-16 lg:py-0"
     >
       <div
         ref={pinWrapRef}
-        className="flex flex-col justify-center lg:min-h-screen lg:overflow-hidden lg:pt-20 lg:pb-6"
+        className="flex flex-col justify-center lg:min-h-screen lg:justify-start lg:overflow-hidden lg:pt-24 lg:pb-6"
       >
         {/* Section Header */}
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8">
@@ -234,7 +264,6 @@ export const Services: React.FC<ServicesProps> = ({
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 h-full w-full"
             style={{
-              filter: 'drop-shadow(0 12px 26px rgba(104, 159, 56, 0.28))',
               WebkitMaskImage:
                 'linear-gradient(90deg, #000 0%, #000 40%, transparent 58%, transparent 100%)',
               maskImage:

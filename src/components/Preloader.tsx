@@ -158,7 +158,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
 
   return (
     <>
-      {/* Full-screen light backdrop matching reference (#F2F2F4) — root z-[90], below navbar z-[100] */}
+      {/* Full-screen light backdrop matching the site background (#F1F8E9) — root z-[90], below navbar z-[100] */}
       <motion.div
         data-preloader-backdrop
         aria-busy={phase !== 'landed'}
@@ -169,11 +169,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
           duration: reducedMotion ? 0.22 : 0.4,
           ease: [0.22, 1, 0.36, 1],
         }}
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 60% at 50% 45%, #FFFFFF 0%, #F7FBF3 45%, #DCEDC8 78%, #C5E1A5 100%)',
-        }}
-        className="fixed inset-0 z-[90]"
+        className="fixed inset-0 z-[90] bg-[#F1F8E9]"
       />
 
       {/* Flying full Mandriya Dental logo — root z-[110], ABOVE elevated navbar z-[100] */}
