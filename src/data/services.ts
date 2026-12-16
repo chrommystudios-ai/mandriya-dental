@@ -25,7 +25,7 @@ export const SERVICES: DentalService[] = [
     description:
       'Comprehensive dental consultation and assessment for your oral-health concerns.',
     icon: 'stethoscope',
-    accentColor: '#7CB342',
+    accentColor: '#616161',
   },
   {
     id: 'ceramic-crowns-bridges',
@@ -34,7 +34,7 @@ export const SERVICES: DentalService[] = [
     description:
       'Restore and protect damaged teeth with crowns, or replace missing teeth by bridging the gap between supporting teeth.',
     icon: 'crown',
-    accentColor: '#689F38',
+    accentColor: '#4B4B4B',
   },
   {
     id: 'composite-bonding',
@@ -43,7 +43,7 @@ export const SERVICES: DentalService[] = [
     description:
       'Tooth-coloured composite material to improve the appearance of teeth by addressing selected chips, shape irregularities and aesthetic concerns.',
     icon: 'sparkles',
-    accentColor: '#8BC34A',
+    accentColor: '#757575',
   },
   {
     id: 'fixed-prosthodontics',
@@ -52,7 +52,7 @@ export const SERVICES: DentalService[] = [
     description:
       'Fixed prosthodontic solutions designed to restore dental function, structure and aesthetics.',
     icon: 'layers',
-    accentColor: '#558B2F',
+    accentColor: '#424242',
   },
   {
     id: 'bps-dentures',
@@ -61,7 +61,7 @@ export const SERVICES: DentalService[] = [
     description:
       'Modern denture solutions designed to restore oral function and help patients regain confidence in their smile.',
     icon: 'smile',
-    accentColor: '#7CB342',
+    accentColor: '#616161',
   },
   {
     id: 'root-canal-treatment',
@@ -70,7 +70,7 @@ export const SERVICES: DentalService[] = [
     description:
       'Treatment aimed at addressing infection or damage within a tooth while helping preserve the natural tooth.',
     icon: 'activity',
-    accentColor: '#689F38',
+    accentColor: '#4B4B4B',
   },
   {
     id: 'dental-care-for-children',
@@ -79,7 +79,7 @@ export const SERVICES: DentalService[] = [
     description:
       'Gentle and patient-focused dental care for younger patients.',
     icon: 'baby',
-    accentColor: '#8BC34A',
+    accentColor: '#757575',
   },
   {
     id: 'cosmetic-dentistry',
@@ -88,6 +88,6 @@ export const SERVICES: DentalService[] = [
     description:
       'Enhance the appearance of your smile with personalized aesthetic dental solutions.',
     icon: 'wand',
-    accentColor: '#7CB342',
+    accentColor: '#616161',
   },
 ];

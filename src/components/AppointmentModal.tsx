@@ -204,7 +204,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     transition: { duration: 0.2, ease: [0.4, 0, 1, 1] },
                   }
             }
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-[28px] border border-[#7CB342]/20 bg-white p-6 shadow-[0_32px_80px_-20px_rgba(15,23,42,0.35)] sm:p-8"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-[28px] border border-[#616161]/20 bg-white p-6 shadow-[0_32px_80px_-20px_rgba(15,23,42,0.35)] sm:p-8"
           >
             <AnimatePresence mode="wait">
               {isSubmitted && submittedUrl ? (
@@ -232,7 +232,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     whileTap={reducedMotion ? undefined : { scale: 0.92 }}
                     transition={{ duration: 0.2, ease: 'easeOut' }}
                     aria-label="Close appointment confirmation"
-                    className="absolute top-0 right-0 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CB342]"
+                    className="absolute top-0 right-0 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#616161]"
                   >
                     <X className="h-4 w-4" />
                   </motion.button>
@@ -257,7 +257,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                             : { scale: 0.72, opacity: 0.25 }
                         }
                         aria-hidden="true"
-                        className="absolute inset-4 rounded-full bg-[#7CB342]/25 blur-md"
+                        className="absolute inset-4 rounded-full bg-[#616161]/25 blur-md"
                       />
                     )}
 
@@ -282,7 +282,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                         cy="50"
                         r="44"
                         fill="none"
-                        stroke="#E8F3DA"
+                        stroke="#E5E5E5"
                         strokeWidth="3"
                       />
                       <motion.circle
@@ -290,7 +290,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                         cy="50"
                         r="44"
                         fill="none"
-                        stroke="#7CB342"
+                        stroke="#616161"
                         strokeLinecap="round"
                         transform="rotate(-90 50 50)"
                         initial={{ pathLength: 0.32, strokeWidth: 4, strokeOpacity: 1 }}
@@ -311,14 +311,14 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                           animate={{ scale: 1.55, opacity: 0 }}
                           transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
                           aria-hidden="true"
-                          className="absolute inset-4 rounded-full border-2 border-[#7CB342]"
+                          className="absolute inset-4 rounded-full border-2 border-[#616161]"
                         />
                         <motion.span
                           initial={{ scale: 0.78, opacity: 0.45 }}
                           animate={{ scale: 1.9, opacity: 0 }}
                           transition={{ duration: 1.25, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
                           aria-hidden="true"
-                          className="absolute inset-4 rounded-full border border-[#9CCC65]"
+                          className="absolute inset-4 rounded-full border border-[#A3A3A3]"
                         />
 
                         {Array.from({ length: 12 }).map((_, idx) => {
@@ -348,8 +348,8 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                               aria-hidden="true"
                               className={`absolute rounded-full ${
                                 idx % 2 === 0
-                                  ? 'h-2 w-2 bg-[#7CB342]'
-                                  : 'h-1.5 w-1.5 bg-[#C5E1A5]'
+                                  ? 'h-2 w-2 bg-[#616161]'
+                                  : 'h-1.5 w-1.5 bg-[#D4D4D4]'
                               }`}
                             />
                           );
@@ -370,7 +370,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                           ? { type: 'spring', stiffness: 260, damping: 20, mass: 0.9 }
                           : { duration: 1.1, repeat: Infinity, ease: 'easeInOut' }
                       }
-                      className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#8BC34A] via-[#7CB342] to-[#558B2F] text-white shadow-[0_20px_42px_-10px_rgba(124,179,66,0.78)]"
+                      className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#757575] via-[#616161] to-[#424242] text-white shadow-[0_20px_42px_-10px_rgba(64,64,64,0.52)]"
                     >
                       {!reducedMotion && submitStage === 'confirmed' && (
                         <motion.span
@@ -427,7 +427,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                       >
                         {submitStage === 'sending' ? 'Sending Request...' : 'Request Ready'}
                       </h2>
-                      <p className="mt-1.5 text-sm font-semibold text-[#558B2F] sm:text-base">
+                      <p className="mt-1.5 text-sm font-semibold text-[#4B4B4B] sm:text-base">
                         Continue on WhatsApp
                       </p>
                     </motion.div>
@@ -438,7 +438,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   </p>
 
                   {/* Smooth Progress Bar with Shimmer */}
-                  <div className="relative mt-6 h-1.5 w-52 overflow-hidden rounded-full bg-[#F1F8E9]">
+                  <div className="relative mt-6 h-1.5 w-52 overflow-hidden rounded-full bg-[#F2F2F2]">
                     <motion.div
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
@@ -446,7 +446,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                         duration: reducedMotion ? 0.5 : 2.45,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="relative h-full w-full origin-left overflow-hidden rounded-full bg-gradient-to-r from-[#7CB342] via-[#9CCC65] to-[#689F38]"
+                      className="relative h-full w-full origin-left overflow-hidden rounded-full bg-gradient-to-r from-[#616161] via-[#9E9E9E] to-[#4B4B4B]"
                     >
                       {!reducedMotion && (
                         <motion.span
@@ -475,7 +475,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.32, delay: reducedMotion ? 0.1 : 0.65 }}
-                    className="mt-6 inline-flex items-center justify-center rounded-full bg-[#7CB342] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(124,179,66,0.65)] transition-colors hover:bg-[#689F38] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CB342] focus-visible:ring-offset-2"
+                    className="mt-6 inline-flex items-center justify-center rounded-full bg-[#616161] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(64,64,64,0.45)] transition-colors hover:bg-[#4B4B4B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#616161] focus-visible:ring-offset-2"
                   >
                     Continue on WhatsApp
                   </motion.a>
@@ -505,7 +505,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                       whileTap={reducedMotion ? undefined : { scale: 0.92 }}
                       transition={{ duration: 0.2, ease: 'easeOut' }}
                       aria-label="Close appointment form"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CB342]"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#616161]"
                     >
                       <X className="h-4 w-4" />
                     </motion.button>
@@ -534,7 +534,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#7CB342] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7CB342]/20"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#616161] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#616161]/20"
                   />
                 </div>
 
@@ -552,7 +552,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="10-digit mobile number"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#7CB342] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7CB342]/20"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#616161] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#616161]/20"
                   />
                 </div>
               </motion.div>
@@ -570,7 +570,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     type="date"
                     value={preferredDate}
                     onChange={(e) => setPreferredDate(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#7CB342] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7CB342]/20"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#616161] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#616161]/20"
                   />
                 </div>
 
@@ -585,7 +585,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                     id="appt-service"
                     value={service}
                     onChange={(e) => setServiceOverride(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#7CB342] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7CB342]/20"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#616161] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#616161]/20"
                   >
                     {SERVICES.map((s) => (
                       <option key={s.id} value={s.title}>
@@ -609,7 +609,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Preferred time slot or any questions..."
-                  className="mt-1.5 w-full resize-none rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#7CB342] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7CB342]/20"
+                  className="mt-1.5 w-full resize-none rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#616161] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#616161]/20"
                 />
               </motion.div>
 
@@ -619,7 +619,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   whileHover={reducedMotion ? undefined : { scale: 1.015 }}
                   whileTap={reducedMotion ? undefined : { scale: 0.985 }}
                   transition={{ duration: 0.16, ease: 'easeOut' }}
-                  className="flex w-full items-center justify-center rounded-full bg-[#7CB342] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(124,179,66,0.65)] transition-colors hover:bg-[#689F38] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CB342] focus-visible:ring-offset-2"
+                  className="flex w-full items-center justify-center rounded-full bg-[#616161] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_26px_-10px_rgba(64,64,64,0.45)] transition-colors hover:bg-[#4B4B4B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#616161] focus-visible:ring-offset-2"
                 >
                   <span>Send Request on WhatsApp</span>
                 </motion.button>

@@ -9,7 +9,7 @@ interface ReviewsProps {
 }
 
 const ReviewCard: React.FC<{ review: PatientReview }> = ({ review }) => (
-  <article className="w-[310px] shrink-0 rounded-[22px] border border-[#7CB342]/22 bg-white/90 p-6 shadow-[0_14px_34px_-18px_rgba(124,179,66,0.2)] backdrop-blur-md sm:w-[360px]">
+  <article className="w-[310px] shrink-0 rounded-[22px] border border-[#616161]/20 bg-white/90 p-6 shadow-[0_14px_34px_-18px_rgba(64,64,64,0.16)] backdrop-blur-md sm:w-[360px]">
     <div className="flex items-baseline justify-between gap-2">
       <h3 className="font-display text-base font-semibold tracking-tight text-slate-900">
         {review.theme}
@@ -106,7 +106,7 @@ export const Reviews: React.FC<ReviewsProps> = ({
             <RevealWords
               segments={[
                 { text: 'Trusted by' },
-                { text: 'Patients', italic: true, className: 'text-[#7CB342]' },
+                { text: 'Patients', italic: true, className: 'text-[#616161]' },
                 { text: 'in Sundarapuram' },
               ]}
             />
@@ -126,11 +126,11 @@ export const Reviews: React.FC<ReviewsProps> = ({
           {/* Soft edge fade masks */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F7FBF3] to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F8F8F8] to-transparent sm:w-28"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F7FBF3] to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F8F8F8] to-transparent sm:w-28"
           />
 
           {/* Row 1 -> moves left */}

@@ -71,7 +71,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, reducedMotion }) => {
       className="relative w-full px-3 pt-1 pb-6 sm:px-5"
     >
       {/* Full-width rounded Hero card sitting directly below the navbar */}
-      <div className="relative min-h-[760px] w-full overflow-hidden rounded-[28px] bg-[#2E4F16] shadow-[0_24px_70px_-24px_rgba(46,79,22,0.42)] sm:min-h-[780px] lg:min-h-[82vh]">
+      <div className="relative min-h-[760px] w-full overflow-hidden rounded-[28px] bg-[#262626] shadow-[0_24px_70px_-24px_rgba(23,23,23,0.38)] sm:min-h-[780px] lg:min-h-[82vh]">
         {/* Real full-bleed dental clinic photograph */}
         <img
           ref={bgImageRef}
@@ -82,13 +82,13 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, reducedMotion }) => {
           decoding="async"
         />
 
-        {/* Editorial botanical-green gradient scrim for brand consistency and crisp text legibility */}
+        {/* Editorial neutral-grey gradient scrim for brand consistency and crisp text legibility */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              'linear-gradient(180deg, rgba(24, 48, 12, 0.68) 0%, rgba(28, 56, 14, 0.52) 50%, rgba(18, 38, 9, 0.74) 100%)',
+              'linear-gradient(180deg, rgba(24, 24, 24, 0.66) 0%, rgba(32, 32, 32, 0.50) 50%, rgba(18, 18, 18, 0.72) 100%)',
           }}
         />
 
@@ -99,7 +99,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, reducedMotion }) => {
           className="pointer-events-none absolute inset-0 z-[2] opacity-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(247,251,243,0.85) 0%, rgba(241,248,233,0.92) 100%)',
+              'linear-gradient(180deg, rgba(248,248,248,0.85) 0%, rgba(242,242,242,0.92) 100%)',
           }}
         />
 
@@ -121,7 +121,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, reducedMotion }) => {
               initial={reducedMotion ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
-              className="font-display text-[2.45rem] font-semibold leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(18,38,9,0.38)] sm:text-[3.5rem] lg:text-[4.65rem]"
+              className="font-display text-[2.45rem] font-semibold leading-[1.08] tracking-[-0.025em] text-white drop-shadow-[0_4px_24px_rgba(18,18,18,0.38)] sm:text-[3.5rem] lg:text-[4.65rem]"
             >
               Modern{' '}
               <span className="font-serif-italic font-normal text-white">
@@ -137,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, reducedMotion }) => {
               transition={{ duration: 0.65, delay: 0.2 }}
               className="mt-6 flex max-w-xl flex-col items-center"
             >
-              <p className="text-sm leading-relaxed text-white/95 drop-shadow-[0_2px_12px_rgba(18,38,9,0.45)] sm:text-base">
+              <p className="text-sm leading-relaxed text-white/95 drop-shadow-[0_2px_12px_rgba(18,18,18,0.45)] sm:text-base">
                 {CLINIC_CONFIG.heroDescription}
               </p>
               <div className="mt-7">
@@ -146,10 +146,10 @@ export const Hero: React.FC<HeroProps> = ({ onBookClick, reducedMotion }) => {
                   whileTap={{ scale: 0.98 }}
                   type="button"
                   onClick={onBookClick}
-                  className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-slate-950 shadow-[0_14px_30px_-10px_rgba(24,48,12,0.5)] transition-shadow hover:shadow-[0_18px_36px_-10px_rgba(24,48,12,0.62)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#7CB342]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 text-sm font-semibold text-slate-950 shadow-[0_14px_30px_-10px_rgba(23,23,23,0.45)] transition-shadow hover:shadow-[0_18px_36px_-10px_rgba(23,23,23,0.58)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#616161]"
                 >
                   <span>Book Your Visit</span>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#7CB342] text-white transition-transform duration-300 group-hover:rotate-45">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#616161] text-white transition-transform duration-300 group-hover:rotate-45">
                     <IconArrowUpRight className="h-4 w-4" />
                   </span>
                 </motion.button>

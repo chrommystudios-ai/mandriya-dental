@@ -26,7 +26,7 @@ export const Services: React.FC<ServicesProps> = ({
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // Smooth feathered left-to-right wave reveal for curved green backdrop
+      // Smooth feathered left-to-right wave reveal for curved grey backdrop
       if (curvedBgRef.current && scrollWrapRef.current) {
         gsap.fromTo(
           curvedBgRef.current,
@@ -102,10 +102,10 @@ export const Services: React.FC<ServicesProps> = ({
     return (
       <article
         key={service.id}
-        className="service-card-item group relative flex h-[360px] w-[300px] shrink-0 snap-center flex-col justify-between rounded-[24px] border border-white/80 bg-gradient-to-br from-white via-[#F7FBF3] to-[#E2F0D3] p-7 shadow-[0_14px_34px_-16px_rgba(24,48,12,0.28)] transition-all duration-300 hover:border-white hover:to-[#D5E9BC] sm:w-[340px] lg:h-[390px] lg:w-[365px]"
+        className="service-card-item group relative flex h-[360px] w-[300px] shrink-0 snap-center flex-col justify-between rounded-[24px] border border-white/80 bg-gradient-to-br from-white via-[#F8F8F8] to-[#E8E8E8] p-7 shadow-[0_14px_34px_-16px_rgba(23,23,23,0.24)] transition-all duration-300 hover:border-white hover:to-[#DCDCDC] sm:w-[340px] lg:h-[390px] lg:w-[365px]"
       >
         <div>
-          <span className="font-display text-sm font-semibold tracking-wider text-[#558B2F]">
+          <span className="font-display text-sm font-semibold tracking-wider text-[#525252]">
             {service.number}
           </span>
 
@@ -121,10 +121,10 @@ export const Services: React.FC<ServicesProps> = ({
           <button
             type="button"
             onClick={() => onSelectService(service.title)}
-            className="group/btn flex w-full items-center justify-between rounded-full bg-[#7CB342] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-[0_10px_22px_-10px_rgba(124,179,66,0.6)] transition-all duration-300 ease-out hover:bg-[#689F38] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CB342] focus-visible:ring-offset-2 lg:bg-transparent lg:pl-0 lg:text-[#558B2F] lg:shadow-none lg:group-hover:bg-[#7CB342] lg:group-hover:pl-5 lg:group-hover:text-white lg:group-hover:shadow-[0_10px_22px_-10px_rgba(124,179,66,0.6)] lg:group-hover:hover:bg-[#689F38] lg:focus-visible:bg-[#7CB342] lg:focus-visible:pl-5 lg:focus-visible:text-white"
+            className="group/btn flex w-full items-center justify-between rounded-full bg-[#616161] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-[0_10px_22px_-10px_rgba(64,64,64,0.45)] transition-all duration-300 ease-out hover:bg-[#4B4B4B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#616161] focus-visible:ring-offset-2 lg:bg-transparent lg:pl-0 lg:text-[#525252] lg:shadow-none lg:group-hover:bg-[#616161] lg:group-hover:pl-5 lg:group-hover:text-white lg:group-hover:shadow-[0_10px_22px_-10px_rgba(64,64,64,0.45)] lg:group-hover:hover:bg-[#4B4B4B] lg:focus-visible:bg-[#616161] lg:focus-visible:pl-5 lg:focus-visible:text-white"
           >
             <span>Book consultation</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#7CB342] transition-all duration-300 ease-out group-hover/btn:rotate-45 lg:scale-75 lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-visible/btn:scale-100 lg:group-focus-visible/btn:opacity-100">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#616161] transition-all duration-300 ease-out group-hover/btn:rotate-45 lg:scale-75 lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-visible/btn:scale-100 lg:group-focus-visible/btn:opacity-100">
               <IconArrowUpRight className="h-4 w-4" />
             </span>
           </button>
@@ -157,7 +157,7 @@ export const Services: React.FC<ServicesProps> = ({
                 <RevealWords
                   segments={[
                     { text: 'Comprehensive' },
-                    { text: 'Dental Care', italic: true, className: 'text-[#7CB342]' },
+                    { text: 'Dental Care', italic: true, className: 'text-[#616161]' },
                     { text: 'for Every Smile' },
                   ]}
                 />
@@ -171,7 +171,7 @@ export const Services: React.FC<ServicesProps> = ({
           </div>
         </div>
 
-        {/* Cards Track: Curved arch green backdrop following the tilted cards arc */}
+        {/* Cards Track: Curved arch grey backdrop following the tilted cards arc */}
         <div
           ref={scrollWrapRef}
           className="relative mt-8 w-full overflow-hidden py-12 sm:py-14 lg:mt-10 lg:py-16"
@@ -197,7 +197,7 @@ export const Services: React.FC<ServicesProps> = ({
           >
             <path
               d="M0,44 Q720,-22 1440,44 L1440,504 Q720,438 0,504 Z"
-              fill="#7CB342"
+              fill="#616161"
             />
           </svg>
 

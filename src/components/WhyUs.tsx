@@ -66,7 +66,7 @@ export const WhyUs: React.FC<WhyUsProps> = ({ reducedMotion }) => {
       aria-labelledby="why-us-heading"
       className="relative w-full px-3 pt-4 pb-3 sm:px-5"
     >
-      <div className="relative w-full overflow-hidden rounded-[28px] bg-[#7CB342] px-6 py-14 text-white sm:px-10 sm:py-16 lg:px-10 lg:py-20 xl:px-14">
+      <div className="relative w-full overflow-hidden rounded-[28px] bg-[#616161] px-6 py-14 text-white sm:px-10 sm:py-16 lg:px-10 lg:py-20 xl:px-14">
         <div className="mx-auto max-w-[1240px]">
           <div className="max-w-2xl">
             <SectionEyebrow label="Why Choose Mandriya Dental" variant="light" />
@@ -78,7 +78,7 @@ export const WhyUs: React.FC<WhyUsProps> = ({ reducedMotion }) => {
               <RevealWords
                 segments={[
                   { text: 'Thoughtful Care,' },
-                  { text: 'Every Visit', italic: true, className: 'text-[#F1F8E9]' },
+                  { text: 'Every Visit', italic: true, className: 'text-[#E5E5E5]' },
                 ]}
               />
             </h2>
@@ -96,7 +96,7 @@ export const WhyUs: React.FC<WhyUsProps> = ({ reducedMotion }) => {
               return (
                 <div
                   key={item.id}
-                  className={`why-card group flex flex-col justify-between rounded-2xl border border-white/80 bg-white p-7 text-slate-900 shadow-[0_14px_34px_-16px_rgba(24,48,12,0.28)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(24,48,12,0.36)] ${spanClass}`}
+                  className={`why-card group flex flex-col justify-between rounded-2xl border border-white/80 bg-white p-7 text-slate-900 shadow-[0_14px_34px_-16px_rgba(23,23,23,0.24)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(23,23,23,0.34)] ${spanClass}`}
                 >
                   <div>
                     <h3 className="font-display text-xl font-semibold text-slate-900">
@@ -107,7 +107,7 @@ export const WhyUs: React.FC<WhyUsProps> = ({ reducedMotion }) => {
                     </p>
                   </div>
 
-                  <div className="mt-6 h-1 w-12 rounded-full bg-gradient-to-r from-[#7CB342] to-[#C5E1A5] opacity-70 transition-all duration-300 group-hover:w-20 group-hover:opacity-100" />
+                  <div className="mt-6 h-1 w-12 rounded-full bg-gradient-to-r from-[#616161] to-[#BDBDBD] opacity-70 transition-all duration-300 group-hover:w-20 group-hover:opacity-100" />
                 </div>
               );
             })}

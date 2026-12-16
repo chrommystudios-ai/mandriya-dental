@@ -61,9 +61,9 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
   const hasConfirmedSunday = !timings.sundayHours.includes('[CONFIRM');
 
   const ctaPillClass =
-    'contact-cta-pop group inline-flex w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white py-1.5 pl-2.5 pr-1 text-[11px] font-semibold text-slate-950 transition-colors hover:bg-[#F1F8E9] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#7CB342] sm:gap-2 sm:pl-4 sm:pr-1.5 sm:text-xs lg:gap-1.5 lg:pl-3 lg:pr-1 xl:gap-2 xl:pl-4 xl:pr-1.5 xl:text-[13px]';
+    'contact-cta-pop group inline-flex w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white py-1.5 pl-2.5 pr-1 text-[11px] font-semibold text-slate-950 transition-colors hover:bg-[#F2F2F2] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#616161] sm:gap-2 sm:pl-4 sm:pr-1.5 sm:text-xs lg:gap-1.5 lg:pl-3 lg:pr-1 xl:gap-2 xl:pl-4 xl:pr-1.5 xl:text-[13px]';
   const ctaArrowClass =
-    'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#7CB342] text-white transition-transform duration-300 group-hover:rotate-45 sm:h-7 sm:w-7 xl:h-8 xl:w-8';
+    'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#616161] text-white transition-transform duration-300 group-hover:rotate-45 sm:h-7 sm:w-7 xl:h-8 xl:w-8';
 
   const secondaryLinks = [
     {
@@ -90,7 +90,7 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
       aria-labelledby="contact-heading"
       className="relative w-full px-3 pt-4 pb-3 sm:px-5"
     >
-      <div className="relative w-full overflow-hidden rounded-[28px] bg-[#7CB342] px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-10 lg:py-14 xl:px-14">
+      <div className="relative w-full overflow-hidden rounded-[28px] bg-[#616161] px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-10 lg:py-14 xl:px-14">
         <div className="mx-auto max-w-[1240px]">
           {/* Top Editorial Header + Right-Aligned Single-Line Action Bar (aligned to 5/7 grid below) */}
           <div className="grid grid-cols-1 gap-6 border-b border-white/25 pb-7 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -104,7 +104,7 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
                 <RevealWords
                   segments={[
                     { text: 'Visit' },
-                    { text: 'Mandriya Dental', italic: true, className: 'text-[#F1F8E9]' },
+                    { text: 'Mandriya Dental', italic: true, className: 'text-[#E5E5E5]' },
                     { text: 'in Sundarapuram' },
                   ]}
                 />
@@ -169,7 +169,7 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
                   <dd className="mt-1 text-sm leading-relaxed text-white">
                     {address.line1}, {address.line2}
                   </dd>
-                  <p className="mt-0.5 text-xs text-[#F1F8E9]/90">{address.landmark}</p>
+                  <p className="mt-0.5 text-xs text-[#E5E5E5]/90">{address.landmark}</p>
                 </div>
 
                 <div className="py-3.5">
