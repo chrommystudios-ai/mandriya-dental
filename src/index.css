@@ -5,18 +5,18 @@
   --font-display: "Manrope", "Inter", sans-serif;
   --font-serif-accent: "Instrument Serif", Georgia, serif;
 
-  --color-sky-deep: #616161;
-  --color-sky-mid: #8A8A8A;
-  --color-sky-light: #D4D4D4;
-  --color-frame-pale: #F2F2F2;
-  --color-mint-soft: #F8F8F8;
+  --color-sky-deep: #7CB342;
+  --color-sky-mid: #9CCC65;
+  --color-sky-light: #C5E1A5;
+  --color-frame-pale: #F1F8E9;
+  --color-mint-soft: #F7FBF3;
 }
 
 @layer base {
   html {
     scroll-behavior: auto; /* Lenis handles smooth scrolling */
     font-family: var(--font-sans);
-    background-color: #F2F2F2;
+    background-color: #F1F8E9;
     color: #0F172A;
     overflow-x: clip;
   }
@@ -25,7 +25,7 @@
     margin: 0;
     padding: 0;
     overflow-x: clip;
-    background-color: #F2F2F2;
+    background-color: #F1F8E9;
   }
 
   h1, h2, h3, h4 {
@@ -56,37 +56,37 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 20px;
-  box-shadow: 0 12px 32px -12px rgba(23, 23, 23, 0.24);
+  box-shadow: 0 12px 32px -12px rgba(27, 58, 16, 0.24);
 }
 
 .glass-card-light {
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(97, 97, 97, 0.18);
+  border: 1px solid rgba(124, 179, 66, 0.18);
   border-radius: 20px;
-  box-shadow: 0 16px 40px -16px rgba(97, 97, 97, 0.16);
+  box-shadow: 0 16px 40px -16px rgba(124, 179, 66, 0.16);
 }
 
-/* Hero neutral grey gradient */
+/* Hero vibrant apple-green gradient */
 .hero-sky-bg {
   background: linear-gradient(
     180deg,
-    #424242 0%,
-    #525252 28%,
-    #616161 60%,
-    #8A8A8A 88%,
-    #D4D4D4 100%
+    #558B2F 0%,
+    #689F38 28%,
+    #7CB342 60%,
+    #9CCC65 88%,
+    #C5E1A5 100%
   );
 }
 
-/* Contact / Footer deep grey return */
+/* Contact / Footer deep apple-green return */
 .contact-sky-bg {
   background: linear-gradient(
     180deg,
-    #2E2E2E 0%,
-    #424242 48%,
-    #616161 100%
+    #3A641A 0%,
+    #558B2F 48%,
+    #7CB342 100%
   );
 }
 

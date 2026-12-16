@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { buildWhatsAppLink, CLINIC_CONFIG } from '../data/config';
 import { IconArrowUpRight } from './PremiumIcons';
-import { RevealWords, SectionEyebrow } from './VisualAssets';
+import { BotanicalGreenBackdrop, RevealWords } from './VisualAssets';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,9 +61,9 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
   const hasConfirmedSunday = !timings.sundayHours.includes('[CONFIRM');
 
   const ctaPillClass =
-    'contact-cta-pop group inline-flex w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white py-1.5 pl-2.5 pr-1 text-[11px] font-semibold text-slate-950 transition-colors hover:bg-[#F2F2F2] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#616161] sm:gap-2 sm:pl-4 sm:pr-1.5 sm:text-xs lg:gap-1.5 lg:pl-3 lg:pr-1 xl:gap-2 xl:pl-4 xl:pr-1.5 xl:text-[13px]';
+    'contact-cta-pop group inline-flex w-full min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-white py-1.5 pl-2.5 pr-1 text-[11px] font-semibold text-slate-950 shadow-[0_14px_28px_-10px_rgba(20,46,8,0.32)] transition-all hover:bg-[#F1F8E9] hover:shadow-[0_18px_34px_-10px_rgba(20,46,8,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#7CB342] sm:gap-2 sm:pl-4 sm:pr-1.5 sm:text-xs lg:gap-1.5 lg:pl-3 lg:pr-1 xl:gap-2 xl:pl-4 xl:pr-1.5 xl:text-[13px]';
   const ctaArrowClass =
-    'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#616161] text-white transition-transform duration-300 group-hover:rotate-45 sm:h-7 sm:w-7 xl:h-8 xl:w-8';
+    'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#7CB342] text-white transition-transform duration-300 group-hover:rotate-45 sm:h-7 sm:w-7 xl:h-8 xl:w-8';
 
   const secondaryLinks = [
     {
@@ -90,21 +90,21 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
       aria-labelledby="contact-heading"
       className="relative w-full px-3 pt-4 pb-3 sm:px-5"
     >
-      <div className="relative w-full overflow-hidden rounded-[28px] bg-[#616161] px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-10 lg:py-14 xl:px-14">
-        <div className="mx-auto max-w-[1240px]">
+      <div className="relative w-full overflow-hidden rounded-[28px] bg-[#6EA336] px-6 py-10 text-white shadow-[0_24px_64px_-16px_rgba(72,121,30,0.38),0_0_44px_-8px_rgba(156,204,101,0.38)] ring-1 ring-[#AED581]/35 sm:px-10 sm:py-12 lg:px-10 lg:py-14 xl:px-14">
+        <BotanicalGreenBackdrop />
+        <div className="relative z-10 mx-auto max-w-[1240px]">
           {/* Top Editorial Header + Right-Aligned Single-Line Action Bar (aligned to 5/7 grid below) */}
           <div className="grid grid-cols-1 gap-6 border-b border-white/25 pb-7 lg:grid-cols-12 lg:items-end lg:gap-10">
             <div className="lg:col-span-5">
-              <SectionEyebrow label="Location & Contact" variant="light" />
               <h2
                 id="contact-heading"
                 data-reveal-heading
-                className="mt-3.5 font-display text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem]"
+                className="font-display text-3xl font-semibold leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem]"
               >
                 <RevealWords
                   segments={[
                     { text: 'Visit' },
-                    { text: 'Mandriya Dental', italic: true, className: 'text-[#E5E5E5]' },
+                    { text: 'Mandriya Dental', italic: true, className: 'text-[#F1F8E9]' },
                     { text: 'in Sundarapuram' },
                   ]}
                 />
@@ -150,7 +150,7 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
             {/* Left Column: Storefront Photo + Details List */}
             <div className="flex flex-col justify-between gap-5 lg:col-span-5">
               {/* Clinic Exterior Photo so visitors easily recognize the storefront */}
-              <div className="overflow-hidden rounded-2xl border border-white/30 bg-white shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-white/80 bg-white shadow-[0_22px_46px_-12px_rgba(22,50,8,0.34),0_8px_18px_-6px_rgba(36,74,14,0.22)]">
                 <img
                   src="/mandriya-dental-clinic-sundarapuram.webp"
                   alt="Mandriya Dental Clinic storefront entrance on Madukkarai Road, Sundarapuram"
@@ -169,12 +169,12 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
                   <dd className="mt-1 text-sm leading-relaxed text-white">
                     {address.line1}, {address.line2}
                   </dd>
-                  <p className="mt-0.5 text-xs text-[#E5E5E5]/90">{address.landmark}</p>
+                  <p className="mt-0.5 text-xs text-[#F1F8E9]/90">{address.landmark}</p>
                 </div>
 
                 <div className="py-3.5">
                   <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/80">
-                    Phone Numbers
+                    Phone &amp; Email
                   </dt>
                   <dd className="mt-1 flex flex-col gap-1 text-sm text-white sm:flex-row sm:flex-wrap sm:gap-x-5">
                     <span>
@@ -195,6 +195,15 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
                         {contact.landlineDisplay}
                       </a>
                     </span>
+                  </dd>
+                  <dd className="mt-1.5 text-sm text-white">
+                    Email:{' '}
+                    <a
+                      href={contact.emailHref}
+                      className="font-semibold text-white underline decoration-white/45 underline-offset-4 transition-colors hover:decoration-white"
+                    >
+                      {contact.email}
+                    </a>
                   </dd>
                 </div>
 
@@ -217,7 +226,7 @@ export const Contact: React.FC<ContactProps> = ({ onBookClick, reducedMotion }) 
             </div>
 
             {/* Right Embedded Google Map */}
-            <div className="overflow-hidden rounded-2xl border border-white/30 bg-white/10 lg:col-span-7">
+            <div className="overflow-hidden rounded-2xl border border-white/50 bg-white/10 shadow-[0_22px_46px_-12px_rgba(22,50,8,0.34),0_8px_18px_-6px_rgba(36,74,14,0.22)] lg:col-span-7">
               {/* TODO: [CONFIRM] Update googleMapsEmbedUrl in src/data/config.ts with verified Place ID embed */}
               <iframe
                 title="Mandriya Dental Location Map — Madukkarai Road, Sundarapuram, Coimbatore"

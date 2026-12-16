@@ -287,5 +287,129 @@ export const ServiceIcon: React.FC<{ name: ServiceIconName; className?: string }
           <path d="M5.4 9.6L6.6 8.4M21.4 8.4L22.6 9.6M14 2.8V3.4" />
         </svg>
       );
+
+    case 'implant':
+      // Dental implant — crown resting on threaded titanium fixture
+      return (
+        <svg {...baseProps}>
+          <path
+            d="M8.5 9.6C8.3 6.8 10 5 12 5C12.9 5 13.5 5.7 14 5.7C14.5 5.7 15.1 5 16 5C18 5 19.7 6.8 19.5 9.6C19.4 11.4 18.6 12.6 17.8 13.5H10.2C9.4 12.6 8.6 11.4 8.5 9.6Z"
+            fill="currentColor"
+            fillOpacity="0.14"
+          />
+          <path d="M11 13.5H17L16 22.4C15.9 23.1 15.1 23.6 14 23.6C12.9 23.6 12.1 23.1 12 22.4L11 13.5Z" />
+          <path d="M11.3 16.2H16.7M11.6 18.8H16.4M12 21.2H16" />
+        </svg>
+      );
+
+    case 'rehab':
+      // Full mouth rehabilitation — balanced upper and lower arches
+      return (
+        <svg {...baseProps}>
+          <path
+            d="M5.5 12.2C6.8 7.8 10.1 5.6 14 5.6C17.9 5.6 21.2 7.8 22.5 12.2"
+            fill="currentColor"
+            fillOpacity="0.12"
+          />
+          <path
+            d="M5.5 15.8C6.8 20.2 10.1 22.4 14 22.4C17.9 22.4 21.2 20.2 22.5 15.8"
+            fill="currentColor"
+            fillOpacity="0.12"
+          />
+          <path d="M6.8 14H21.2" />
+          <path d="M10.5 7.4V11.8M14 6.6V11.8M17.5 7.4V11.8" />
+          <path d="M10.5 16.2V20.6M14 16.2V21.4M17.5 16.2V20.6" />
+        </svg>
+      );
+
+    case 'shield':
+      // General & preventive dentistry — protective enamel shield with check
+      return (
+        <svg {...baseProps}>
+          <path
+            d="M14 4.2L21.5 7.4V13.4C21.5 18.2 18.3 21.8 14 23.6C9.7 21.8 6.5 18.2 6.5 13.4V7.4L14 4.2Z"
+            fill="currentColor"
+            fillOpacity="0.12"
+          />
+          <path d="M10.6 14L12.9 16.3L17.6 11.4" />
+        </svg>
+      );
+
+    case 'heart':
+      // Geriatric dentistry — gentle supportive care heart contour
+      return (
+        <svg {...baseProps}>
+          <path
+            d="M14 22.4C14 22.4 6 17.4 6 11.3C6 8.3 8.3 6.2 10.9 6.2C12.5 6.2 13.5 7.1 14 8.1C14.5 7.1 15.5 6.2 17.1 6.2C19.7 6.2 22 8.3 22 11.3C22 17.4 14 22.4 14 22.4Z"
+            fill="currentColor"
+            fillOpacity="0.14"
+          />
+          <path d="M11.6 13.6H16.4M14 11.2V16" />
+        </svg>
+      );
+
+    case 'braces':
+      // Orthodontic treatments — archwire with aligned brackets
+      return (
+        <svg {...baseProps}>
+          <path d="M4.5 14C7.4 15.4 10.6 16 14 16C17.4 16 20.6 15.4 23.5 14" />
+          <rect x="6.5" y="10.8" width="4" height="6.4" rx="1" fill="currentColor" fillOpacity="0.14" />
+          <rect x="12" y="11.2" width="4" height="6.8" rx="1" fill="currentColor" fillOpacity="0.2" />
+          <rect x="17.5" y="10.8" width="4" height="6.4" rx="1" fill="currentColor" fillOpacity="0.14" />
+        </svg>
+      );
+
+    case 'aligners':
+      // Clear aligners — smooth translucent curved tray contour
+      return (
+        <svg {...baseProps}>
+          <path
+            d="M5.5 16.2C5.5 10.5 9.2 6.8 14 6.8C18.8 6.8 22.5 10.5 22.5 16.2C22.5 18.6 21.1 20.2 19.2 20.2C17.8 20.2 17.1 19.2 16.8 17.6C16.4 15.1 15.4 13.8 14 13.8C12.6 13.8 11.6 15.1 11.2 17.6C10.9 19.2 10.2 20.2 8.8 20.2C6.9 20.2 5.5 18.6 5.5 16.2Z"
+            fill="currentColor"
+            fillOpacity="0.14"
+          />
+          <path d="M9.6 10.4C10.9 9.5 12.4 9.1 14 9.1C15.6 9.1 17.1 9.5 18.4 10.4" />
+        </svg>
+      );
+
+    case 'jaw':
+      // TMJ disorders — temporomandibular joint & calm motion arc
+      return (
+        <svg {...baseProps}>
+          <circle cx="10.5" cy="9.5" r="3" fill="currentColor" fillOpacity="0.16" />
+          <path d="M10.5 12.5V16.8C10.5 19.5 12.6 21.4 15.5 21.4H21.2" />
+          <path d="M16 7.4C18.6 8.3 20.4 10.7 20.4 13.6" />
+          <path d="M15.4 10.4C16.7 11 17.6 12.2 17.6 13.6" />
+        </svg>
+      );
+
+    case 'smile-design':
+      // Smile designing — balanced proportional smile frame
+      return (
+        <svg {...baseProps}>
+          <path d="M5.5 9V6.8C5.5 6.1 6.1 5.5 6.8 5.5H9M19 5.5H21.2C21.9 5.5 22.5 6.1 22.5 6.8V9" />
+          <path d="M5.5 19V21.2C5.5 21.9 6.1 22.5 6.8 22.5H9M19 22.5H21.2C21.9 22.5 22.5 21.9 22.5 21.2V19" />
+          <path
+            d="M8.5 13.2C9.8 16.2 11.7 17.6 14 17.6C16.3 17.6 18.2 16.2 19.5 13.2"
+            fill="currentColor"
+            fillOpacity="0.14"
+          />
+          <path d="M14 9.2V10.6M13.3 9.9H14.7" />
+        </svg>
+      );
+
+    case 'laser':
+      // Laser dentistry — precision optical beam & focal spark
+      return (
+        <svg {...baseProps}>
+          <path d="M5.5 6.5L15.2 16.2" />
+          <path
+            d="M15.2 16.2L19.8 20.8"
+            strokeDasharray="1.8 2.4"
+          />
+          <circle cx="15.2" cy="16.2" r="2.6" fill="currentColor" fillOpacity="0.18" />
+          <path d="M15.2 10.8V12.2M15.2 20.2V21.6M9.8 16.2H11.2M19.2 16.2H20.6" />
+        </svg>
+      );
   }
 };

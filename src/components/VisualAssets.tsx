@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 
 /**
  * TODO: [ASSET SWAP] Once final assets are ready, place them in `src/assets/`
@@ -16,7 +16,7 @@ interface ToothProps {
 
 /**
  * 3D Glossy Glass Tooth placeholder SVG.
- * Uses layered neutral grey and white gradients, specular highlights, rim reflections, and a soft ground shadow.
+ * Uses layered lime-green and white gradients, specular highlights, rim reflections, and a soft ground shadow.
  * Pass `src={toothPng}` to swap in the final transparent 3D PNG asset.
  */
 export const GlassToothVisual: React.FC<ToothProps> = ({
@@ -51,17 +51,17 @@ export const GlassToothVisual: React.FC<ToothProps> = ({
         {/* Main translucent glass body */}
         <radialGradient id="toothBody" cx="38%" cy="28%" r="72%" fx="32%" fy="22%">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.98" />
-          <stop offset="32%" stopColor="#F5F5F5" stopOpacity="0.94" />
-          <stop offset="68%" stopColor="#E5E5E5" stopOpacity="0.88" />
-          <stop offset="92%" stopColor="#D4D4D4" stopOpacity="0.92" />
-          <stop offset="100%" stopColor="#A3A3A3" stopOpacity="0.95" />
+          <stop offset="32%" stopColor="#F1F8E9" stopOpacity="0.94" />
+          <stop offset="68%" stopColor="#DCEDC8" stopOpacity="0.88" />
+          <stop offset="92%" stopColor="#C5E1A5" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#9CCC65" stopOpacity="0.95" />
         </radialGradient>
 
-        {/* Internal grey refraction core */}
+        {/* Internal lime-green refraction core */}
         <linearGradient id="toothInnerDepth" x1="80" y1="60" x2="290" y2="360" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
-          <stop offset="45%" stopColor="#E5E5E5" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#616161" stopOpacity="0.38" />
+          <stop offset="45%" stopColor="#DCEDC8" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#7CB342" stopOpacity="0.38" />
         </linearGradient>
 
         {/* Crown top gloss */}
@@ -74,22 +74,22 @@ export const GlassToothVisual: React.FC<ToothProps> = ({
         {/* Left rim highlight */}
         <linearGradient id="rimLight" x1="55" y1="90" x2="120" y2="330" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
-          <stop offset="50%" stopColor="#F5F5F5" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#D4D4D4" stopOpacity="0.15" />
+          <stop offset="50%" stopColor="#F1F8E9" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#C5E1A5" stopOpacity="0.15" />
         </linearGradient>
 
         {/* Right glass edge refraction */}
         <linearGradient id="rightRefract" x1="295" y1="85" x2="235" y2="355" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.7" />
-          <stop offset="50%" stopColor="#A3A3A3" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#616161" stopOpacity="0.55" />
+          <stop offset="50%" stopColor="#9CCC65" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#7CB342" stopOpacity="0.55" />
         </linearGradient>
 
         {/* Ground contact shadow */}
         <radialGradient id="toothShadow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#333333" stopOpacity="0.36" />
-          <stop offset="55%" stopColor="#616161" stopOpacity="0.16" />
-          <stop offset="100%" stopColor="#616161" stopOpacity="0" />
+          <stop offset="0%" stopColor="#33691E" stopOpacity="0.36" />
+          <stop offset="55%" stopColor="#7CB342" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#7CB342" stopOpacity="0" />
         </radialGradient>
 
         <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
@@ -213,18 +213,18 @@ export const GrassHillVisual: React.FC<HillProps> = ({ className = '', src }) =>
     >
       <defs>
         <linearGradient id="hillBack" x1="720" y1="60" x2="720" y2="300" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#9E9E9E" />
-          <stop offset="55%" stopColor="#757575" />
-          <stop offset="100%" stopColor="#525252" />
+          <stop offset="0%" stopColor="#6CCB6A" />
+          <stop offset="55%" stopColor="#46AE56" />
+          <stop offset="100%" stopColor="#2F8D48" />
         </linearGradient>
         <linearGradient id="hillFront" x1="720" y1="95" x2="720" y2="300" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#BDBDBD" />
-          <stop offset="48%" stopColor="#8A8A8A" />
-          <stop offset="100%" stopColor="#4B4B4B" />
+          <stop offset="0%" stopColor="#7FD86E" />
+          <stop offset="48%" stopColor="#4FBC5C" />
+          <stop offset="100%" stopColor="#2C8644" />
         </linearGradient>
         <radialGradient id="hillSunGlow" cx="50%" cy="20%" r="50%">
-          <stop offset="0%" stopColor="#E0E0E0" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#BDBDBD" stopOpacity="0" />
+          <stop offset="0%" stopColor="#C4F49A" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="#7FD86E" stopOpacity="0" />
         </radialGradient>
       </defs>
 
@@ -246,39 +246,39 @@ export const GrassHillVisual: React.FC<HillProps> = ({ className = '', src }) =>
 
       {/* Subtle grass tufts and swaying wildflowers */}
       <g className="animate-flower-sway" style={{ transformOrigin: '340px 215px' }}>
-        <path d="M340 215C338 198 334 188 331 180" stroke="#525252" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M340 215C338 198 334 188 331 180" stroke="#2D8A46" strokeWidth="2.4" strokeLinecap="round" />
         <circle cx="331" cy="178" r="4.5" fill="#FFFFFF" />
         <circle cx="331" cy="178" r="2" fill="#FFD54F" />
       </g>
 
       <g className="animate-flower-sway-delayed" style={{ transformOrigin: '470px 175px' }}>
-        <path d="M470 175C472 162 475 153 478 147" stroke="#525252" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M470 175C472 162 475 153 478 147" stroke="#2D8A46" strokeWidth="2.2" strokeLinecap="round" />
         <circle cx="478" cy="145" r="4" fill="#FFF8E1" />
         <circle cx="478" cy="145" r="1.8" fill="#FFB300" />
       </g>
 
       <g className="animate-flower-sway" style={{ transformOrigin: '575px 148px' }}>
-        <path d="M575 148C573 136 571 129 569 124" stroke="#525252" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="569" cy="122" r="3.6" fill="#F2F2F2" />
-        <circle cx="569" cy="122" r="1.6" fill="#616161" />
+        <path d="M575 148C573 136 571 129 569 124" stroke="#2F8E47" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="569" cy="122" r="3.6" fill="#F1F8E9" />
+        <circle cx="569" cy="122" r="1.6" fill="#7CB342" />
       </g>
 
       <g className="animate-flower-sway-delayed" style={{ transformOrigin: '865px 146px' }}>
-        <path d="M865 146C868 134 870 127 873 121" stroke="#525252" strokeWidth="2" strokeLinecap="round" />
+        <path d="M865 146C868 134 870 127 873 121" stroke="#2F8E47" strokeWidth="2" strokeLinecap="round" />
         <circle cx="873" cy="119" r="3.8" fill="#FFFFFF" />
         <circle cx="873" cy="119" r="1.7" fill="#FFD54F" />
       </g>
 
       <g className="animate-flower-sway" style={{ transformOrigin: '995px 176px' }}>
-        <path d="M995 176C992 162 989 152 986 145" stroke="#525252" strokeWidth="2.3" strokeLinecap="round" />
+        <path d="M995 176C992 162 989 152 986 145" stroke="#2D8A46" strokeWidth="2.3" strokeLinecap="round" />
         <circle cx="986" cy="143" r="4.4" fill="#FFFFFF" />
         <circle cx="986" cy="143" r="2" fill="#FFCA28" />
       </g>
 
       <g className="animate-flower-sway-delayed" style={{ transformOrigin: '1120px 212px' }}>
-        <path d="M1120 212C1123 197 1126 189 1130 182" stroke="#4B4B4B" strokeWidth="2.3" strokeLinecap="round" />
-        <circle cx="1130" cy="180" r="4.2" fill="#E5E5E5" />
-        <circle cx="1130" cy="180" r="1.8" fill="#4B4B4B" />
+        <path d="M1120 212C1123 197 1126 189 1130 182" stroke="#2B8442" strokeWidth="2.3" strokeLinecap="round" />
+        <circle cx="1130" cy="180" r="4.2" fill="#DCEDC8" />
+        <circle cx="1130" cy="180" r="1.8" fill="#689F38" />
       </g>
     </svg>
   );
@@ -317,8 +317,8 @@ export const CloudsVisual: React.FC<CloudsProps> = ({ className = '', src }) => 
       <defs>
         <linearGradient id="cloudGrad" x1="720" y1="40" x2="720" y2="340" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.92" />
-          <stop offset="75%" stopColor="#F2F2F2" stopOpacity="0.78" />
-          <stop offset="100%" stopColor="#E5E5E5" stopOpacity="0.2" />
+          <stop offset="75%" stopColor="#F1F8E9" stopOpacity="0.78" />
+          <stop offset="100%" stopColor="#DCEDC8" stopOpacity="0.2" />
         </linearGradient>
       </defs>
       {/* Left cloud bank */}
@@ -357,8 +357,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'dark', classNam
       <span
         className={`flex h-9 w-9 items-center justify-center rounded-full shadow-sm ${
           isLight
-            ? 'bg-white text-[#616161]'
-            : 'bg-gradient-to-br from-[#616161] to-[#9E9E9E] text-white'
+            ? 'bg-white text-[#7CB342]'
+            : 'bg-gradient-to-br from-[#7CB342] to-[#9CCC65] text-white'
         }`}
       >
         <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden="true">
@@ -374,7 +374,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'dark', classNam
             isLight ? 'text-white' : 'text-slate-900'
           }`}
         >
-          Mandriya <span className={isLight ? 'text-[#E5E5E5] font-medium' : 'text-[#616161]'}>Dental</span>
+          Mandriya <span className={isLight ? 'text-[#DCEDC8] font-medium' : 'text-[#7CB342]'}>Dental</span>
         </span>
         <span
           className={`text-[10px] font-medium tracking-wide ${
@@ -404,7 +404,7 @@ export const SectionEyebrow: React.FC<SectionEyebrowProps> = ({
   return (
     <div className="flex items-center gap-3">
       <span
-        className={`h-px w-8 ${isLight ? 'bg-white/80' : 'bg-[#616161]'}`}
+        className={`h-px w-8 ${isLight ? 'bg-white/80' : 'bg-[#7CB342]'}`}
         aria-hidden="true"
       />
       <span
@@ -451,5 +451,148 @@ export const RevealWords: React.FC<RevealWordsProps> = ({ segments }) => {
         });
       })}
     </>
+  );
+};
+
+/**
+ * Shared SVG gradient definitions and layered botanical wave paths.
+ * Supports optional height scaling and an SVG clipPath for curved sections.
+ */
+export const BotanicalGreenSvgLayers: React.FC<{
+  height?: number;
+  clipPathD?: string;
+}> = ({ height = 720, clipPathD }) => {
+  const uid = useId().replace(/:/g, '');
+  const clipId = `bg-clip-${uid}`;
+  const baseGrad = `bg-base-${uid}`;
+  const glowTop = `bg-glow-top-${uid}`;
+  const glowMid = `bg-glow-mid-${uid}`;
+  const shadowLeft = `bg-shadow-left-${uid}`;
+  const waveLeft = `bg-wave-left-${uid}`;
+  const waveRightA = `bg-wave-right-a-${uid}`;
+  const waveRightB = `bg-wave-right-b-${uid}`;
+  const waveBottom = `bg-wave-bottom-${uid}`;
+  const scaleY = height / 720;
+
+  const layers = (
+    <>
+      <rect width="1440" height="720" fill={`url(#${baseGrad})`} />
+      <rect width="1440" height="720" fill={`url(#${glowTop})`} />
+      <rect width="1440" height="720" fill={`url(#${glowMid})`} />
+      <rect width="1440" height="720" fill={`url(#${shadowLeft})`} />
+      <path
+        d="M-60,-20 C90,150 40,390 190,590 C270,695 420,730 560,740 L-60,740 Z"
+        fill={`url(#${waveLeft})`}
+      />
+      <path
+        d="M1480,-20 L1480,740 L840,740 C940,560 1160,500 1245,320 C1310,185 1190,65 1030,-20 Z"
+        fill={`url(#${waveRightA})`}
+      />
+      <path
+        d="M1480,140 L1480,740 L690,740 C860,645 1055,585 1195,435 C1315,305 1375,205 1480,140 Z"
+        fill={`url(#${waveRightB})`}
+      />
+      <path
+        d="M-40,595 C240,655 520,560 810,605 C1060,644 1280,560 1480,505 L1480,740 L-40,740 Z"
+        fill={`url(#${waveBottom})`}
+      />
+    </>
+  );
+
+  return (
+    <>
+      <defs>
+        {clipPathD && (
+          <clipPath id={clipId}>
+            <path d={clipPathD} />
+          </clipPath>
+        )}
+        <linearGradient id={baseGrad} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#528625" />
+          <stop offset="42%" stopColor="#72AA3B" />
+          <stop offset="76%" stopColor="#7FB843" />
+          <stop offset="100%" stopColor="#4F8223" />
+        </linearGradient>
+
+        <radialGradient id={glowTop} cx="46%" cy="22%" r="54%">
+          <stop offset="0%" stopColor="#A9DC64" stopOpacity="0.58" />
+          <stop offset="48%" stopColor="#8BC34A" stopOpacity="0.24" />
+          <stop offset="100%" stopColor="#7CB342" stopOpacity="0" />
+        </radialGradient>
+
+        <radialGradient id={glowMid} cx="72%" cy="54%" r="46%">
+          <stop offset="0%" stopColor="#B8E574" stopOpacity="0.34" />
+          <stop offset="55%" stopColor="#8BC34A" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="#7CB342" stopOpacity="0" />
+        </radialGradient>
+
+        <radialGradient id={shadowLeft} cx="10%" cy="86%" r="52%">
+          <stop offset="0%" stopColor="#3B6618" stopOpacity="0.52" />
+          <stop offset="55%" stopColor="#4A7A20" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#558B2F" stopOpacity="0" />
+        </radialGradient>
+
+        <linearGradient id={waveLeft} x1="0%" y1="15%" x2="45%" y2="95%">
+          <stop offset="0%" stopColor="#3E6B1A" stopOpacity="0.48" />
+          <stop offset="55%" stopColor="#5C922B" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#7CB342" stopOpacity="0" />
+        </linearGradient>
+
+        <linearGradient id={waveRightA} x1="65%" y1="0%" x2="95%" y2="100%">
+          <stop offset="0%" stopColor="#C5E887" stopOpacity="0.42" />
+          <stop offset="50%" stopColor="#9CCC65" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="#6EA336" stopOpacity="0.04" />
+        </linearGradient>
+
+        <linearGradient id={waveRightB} x1="48%" y1="30%" x2="100%" y2="92%">
+          <stop offset="0%" stopColor="#AED581" stopOpacity="0.24" />
+          <stop offset="52%" stopColor="#8BC34A" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#3D6919" stopOpacity="0.38" />
+        </linearGradient>
+
+        <linearGradient id={waveBottom} x1="15%" y1="100%" x2="85%" y2="55%">
+          <stop offset="0%" stopColor="#9CCC65" stopOpacity="0.2" />
+          <stop offset="55%" stopColor="#7CB342" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#4B7B20" stopOpacity="0.25" />
+        </linearGradient>
+      </defs>
+
+      <g clipPath={clipPathD ? `url(#${clipId})` : undefined}>
+        {scaleY === 1 ? layers : <g transform={`scale(1 ${scaleY})`}>{layers}</g>}
+      </g>
+    </>
+  );
+};
+
+/**
+ * Rich layered botanical-green backdrop with deep ambient corner shadows,
+ * gentle radial lighting, and smooth layered gradient waves.
+ */
+export const BotanicalGreenBackdrop: React.FC<{ className?: string }> = ({
+  className = '',
+}) => {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+    >
+      <svg
+        viewBox="0 0 1440 720"
+        preserveAspectRatio="none"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-full w-full"
+      >
+        <BotanicalGreenSvgLayers />
+      </svg>
+
+      <div
+        className="absolute inset-0 rounded-[inherit]"
+        style={{
+          boxShadow:
+            'inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -18px 40px -22px rgba(42, 74, 15, 0.45)',
+        }}
+      />
+    </div>
   );
 };

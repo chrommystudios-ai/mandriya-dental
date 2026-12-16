@@ -1,9 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion } from 'framer-motion';
 import { SERVICES, type DentalService } from '../data/services';
 import { IconArrowUpRight } from './PremiumIcons';
-import { RevealWords, SectionEyebrow } from './VisualAssets';
+import { BotanicalGreenSvgLayers, RevealWords } from './VisualAssets';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +27,7 @@ export const Services: React.FC<ServicesProps> = ({
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // Smooth feathered left-to-right wave reveal for curved grey backdrop
+      // Smooth feathered left-to-right wave reveal for curved green backdrop
       if (curvedBgRef.current && scrollWrapRef.current) {
         gsap.fromTo(
           curvedBgRef.current,
@@ -99,35 +100,87 @@ export const Services: React.FC<ServicesProps> = ({
   }, [reducedMotion]);
 
   const renderCard = (service: DentalService) => {
+    const waveGradId = `service-wave-${service.id}`;
     return (
       <article
         key={service.id}
-        className="service-card-item group relative flex h-[360px] w-[300px] shrink-0 snap-center flex-col justify-between rounded-[24px] border border-white/80 bg-gradient-to-br from-white via-[#F8F8F8] to-[#E8E8E8] p-7 shadow-[0_14px_34px_-16px_rgba(23,23,23,0.24)] transition-all duration-300 hover:border-white hover:to-[#DCDCDC] sm:w-[340px] lg:h-[390px] lg:w-[365px]"
+        className="service-card-item group relative flex h-[430px] w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] border border-white/90 bg-white shadow-[0_22px_48px_-12px_rgba(22,50,8,0.36),0_8px_18px_-6px_rgba(36,74,14,0.22)] transition-shadow duration-300 hover:shadow-[0_28px_56px_-12px_rgba(18,44,6,0.44),0_12px_24px_-6px_rgba(32,68,12,0.26)] sm:h-[450px] sm:w-[335px] lg:h-[446px] lg:w-[355px] xl:h-[466px] xl:w-[365px]"
       >
-        <div>
-          <span className="font-display text-sm font-semibold tracking-wider text-[#525252]">
+        {/* Top Text Content */}
+        <div className="relative z-10 min-h-[134px] px-6 pt-5 pb-2 sm:min-h-[142px]">
+          <span className="font-display text-sm font-semibold tracking-wider text-[#558B2F]">
             {service.number}
           </span>
 
-          <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-slate-900">
+          <h3 className="mt-1 font-display text-[1.32rem] font-semibold leading-snug tracking-tight text-slate-900 sm:text-2xl lg:text-[1.35rem] xl:text-2xl">
             {service.title}
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+          <p className="mt-1.5 text-[13px] leading-[1.48] text-slate-600 sm:text-[13.5px]">
             {service.description}
           </p>
         </div>
 
-        <div className="mt-6 pt-2">
-          <button
+        {/* Full-Bleed Service Photo with Feathered Top Fade & Signature Green Wave */}
+        <div className="relative mt-1 min-h-0 w-full flex-1 overflow-hidden bg-white">
+          <img
+            src={service.image}
+            alt={`${service.title} at Mandriya Dental Clinic`}
+            className={`h-full w-full object-cover ${
+              service.imagePosition ?? 'object-center'
+            }`}
+            loading="lazy"
+            decoding="async"
+          />
+
+          {/* Soft feathered blend from the white text area into the photo */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-9 bg-gradient-to-b from-white via-white/65 to-transparent"
+          />
+
+          {/* Flowing botanical green ribbon wave + crisp white mask into CTA bar */}
+          <svg
+            viewBox="0 0 360 38"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-x-0 -bottom-px z-10 h-8 w-full"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id={waveGradId} x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#AED581" />
+                <stop offset="55%" stopColor="#8BC34A" />
+                <stop offset="100%" stopColor="#7CB342" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,12 C100,31 230,30 360,6 L360,38 L0,38 Z"
+              fill={`url(#${waveGradId})`}
+            />
+            <path
+              d="M0,17 C100,36 230,35 360,12 L360,38 L0,38 Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+        </div>
+
+        {/* Bottom CTA Row */}
+        <div className="relative z-10 mt-auto flex items-center bg-white px-5 pt-2 pb-4 sm:px-6 sm:pt-2.5 sm:pb-5">
+          <motion.button
+            whileHover={reducedMotion ? undefined : { scale: 1.02 }}
+            whileTap={reducedMotion ? undefined : { scale: 0.98 }}
             type="button"
             onClick={() => onSelectService(service.title)}
-            className="group/btn flex w-full items-center justify-between rounded-full bg-[#616161] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-[0_10px_22px_-10px_rgba(64,64,64,0.45)] transition-all duration-300 ease-out hover:bg-[#4B4B4B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#616161] focus-visible:ring-offset-2 lg:bg-transparent lg:pl-0 lg:text-[#525252] lg:shadow-none lg:group-hover:bg-[#616161] lg:group-hover:pl-5 lg:group-hover:text-white lg:group-hover:shadow-[0_10px_22px_-10px_rgba(64,64,64,0.45)] lg:group-hover:hover:bg-[#4B4B4B] lg:focus-visible:bg-[#616161] lg:focus-visible:pl-5 lg:focus-visible:text-white"
+            className="group/btn relative isolate flex w-full items-center justify-between gap-2.5 overflow-hidden rounded-full bg-[#F1F8E9] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-[#3E6B1C] shadow-none transition-[color,box-shadow] duration-300 group-hover:text-white group-hover:shadow-[0_8px_20px_-6px_rgba(124,179,66,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CB342] focus-visible:ring-offset-2 sm:py-2 sm:pl-6 sm:pr-2"
           >
-            <span>Book consultation</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#616161] transition-all duration-300 ease-out group-hover/btn:rotate-45 lg:scale-75 lg:opacity-0 lg:group-hover:scale-100 lg:group-hover:opacity-100 lg:group-focus-visible/btn:scale-100 lg:group-focus-visible/btn:opacity-100">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-[#7CB342] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+            />
+            <span>Book Appointment</span>
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7CB342] text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#7CB342] group-hover/btn:rotate-45 sm:h-8 sm:w-8">
               <IconArrowUpRight className="h-4 w-4" />
             </span>
-          </button>
+          </motion.button>
         </div>
       </article>
     );
@@ -142,22 +195,21 @@ export const Services: React.FC<ServicesProps> = ({
     >
       <div
         ref={pinWrapRef}
-        className="flex flex-col justify-center lg:min-h-screen lg:overflow-hidden lg:py-20"
+        className="flex flex-col justify-center lg:min-h-screen lg:overflow-hidden lg:pt-20 lg:pb-6"
       >
         {/* Section Header */}
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <SectionEyebrow label="Our Dental Services" />
               <h2
                 id="services-heading"
                 data-reveal-heading
-                className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl"
+                className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-slate-900 sm:text-4xl xl:text-5xl"
               >
                 <RevealWords
                   segments={[
                     { text: 'Comprehensive' },
-                    { text: 'Dental Care', italic: true, className: 'text-[#616161]' },
+                    { text: 'Dental Care', italic: true, className: 'text-[#7CB342]' },
                     { text: 'for Every Smile' },
                   ]}
                 />
@@ -171,10 +223,10 @@ export const Services: React.FC<ServicesProps> = ({
           </div>
         </div>
 
-        {/* Cards Track: Curved arch grey backdrop following the tilted cards arc */}
+        {/* Cards Track: Curved arch green backdrop following the tilted cards arc */}
         <div
           ref={scrollWrapRef}
-          className="relative mt-8 w-full overflow-hidden py-12 sm:py-14 lg:mt-10 lg:py-16"
+          className="relative mt-6 w-full overflow-hidden py-14 sm:py-16 lg:mt-5 lg:py-12 xl:mt-8 xl:py-16"
         >
           <svg
             ref={curvedBgRef}
@@ -182,6 +234,7 @@ export const Services: React.FC<ServicesProps> = ({
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 h-full w-full"
             style={{
+              filter: 'drop-shadow(0 12px 26px rgba(104, 159, 56, 0.28))',
               WebkitMaskImage:
                 'linear-gradient(90deg, #000 0%, #000 40%, transparent 58%, transparent 100%)',
               maskImage:
@@ -195,9 +248,9 @@ export const Services: React.FC<ServicesProps> = ({
             }}
             aria-hidden="true"
           >
-            <path
-              d="M0,44 Q720,-22 1440,44 L1440,504 Q720,438 0,504 Z"
-              fill="#616161"
+            <BotanicalGreenSvgLayers
+              height={520}
+              clipPathD="M0,44 Q720,-22 1440,44 L1440,504 Q720,438 0,504 Z"
             />
           </svg>
 
@@ -207,11 +260,11 @@ export const Services: React.FC<ServicesProps> = ({
           >
             {SERVICES.map(renderCard)}
           </div>
-
-          <p className="relative z-10 mt-2 px-5 text-xs font-medium text-white/90 sm:px-8 lg:hidden">
-            Swipe sideways to explore all {SERVICES.length} services →
-          </p>
         </div>
+
+        <p className="relative z-10 px-5 pt-2 pb-2 text-center text-xs font-medium text-[#3E6B1C] sm:px-8 lg:hidden">
+          Swipe sideways to explore all {SERVICES.length} services →
+        </p>
       </div>
     </section>
   );

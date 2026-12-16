@@ -8,6 +8,7 @@ import { Reviews } from './components/Reviews';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { AppointmentModal } from './components/AppointmentModal';
+import { Preloader, type PreloaderPhase } from './components/Preloader';
 import { useLenis } from './hooks/useLenis';
 import { useReducedMotion } from './hooks/useReducedMotion';
 import { useScrollTimeline } from './hooks/useScrollTimeline';
@@ -18,13 +19,14 @@ export function App() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>('');
+  const [preloaderPhase, setPreloaderPhase] = useState<PreloaderPhase>('counting');
 
   const handleVelocity = useCallback((velocity: number) => {
     scrollVelocityRef.current = velocity;
   }, []);
 
   const lenisRef = useLenis({
-    disabled: reducedMotion,
+    disabled: reducedMotion || preloaderPhase !== 'done',
     onVelocity: handleVelocity,
   });
 
@@ -73,15 +75,23 @@ export function App() {
       {/* Skip to content link for keyboard accessibility */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[90] focus:rounded-full focus:bg-[#616161] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[90] focus:rounded-full focus:bg-[#7CB342] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
       >
         Skip to main content
       </a>
+
+      {/* Page Preloader */}
+      <Preloader
+        phase={preloaderPhase}
+        onPhaseChange={setPreloaderPhase}
+        reducedMotion={reducedMotion}
+      />
 
       {/* Top Sticky Pill Navbar (Hero rounded card sits cleanly below it) */}
       <Navbar
         onBookClick={() => openBookingModal()}
         onNavigate={scrollToSection}
+        preloaderPhase={preloaderPhase}
       />
 
       {/* Main Content */}

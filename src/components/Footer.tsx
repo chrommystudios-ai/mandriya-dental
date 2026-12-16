@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   return (
     <footer className="relative w-full px-3 pt-2 pb-6 sm:px-5 sm:pb-8">
-      <div className="relative w-full overflow-hidden rounded-[28px] bg-[#1C1C1C] px-6 py-12 text-white sm:px-10 lg:px-16">
+      <div className="relative w-full overflow-hidden rounded-[28px] bg-[#16260E] px-6 py-12 text-white sm:px-10 lg:px-16">
         {/* Clinic greenery wall background photograph */}
         <img
           src="/Footer.webp"
@@ -33,13 +33,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           decoding="async"
         />
 
-        {/* Dark neutral scrim for crisp footer link and text legibility */}
+        {/* Dark botanical scrim for crisp footer link and text legibility */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              'linear-gradient(180deg, rgba(18, 18, 18, 0.82) 0%, rgba(24, 24, 24, 0.74) 48%, rgba(12, 12, 12, 0.90) 100%)',
+              'linear-gradient(180deg, rgba(14, 24, 10, 0.80) 0%, rgba(18, 32, 12, 0.72) 48%, rgba(10, 18, 7, 0.88) 100%)',
           }}
         />
 
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 loading="lazy"
                 decoding="async"
               />
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#E5E5E5]/85">
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#DCEDC8]/85">
                 {CLINIC_CONFIG.fullName} — {CLINIC_CONFIG.tagline}. Comprehensive,
                 hygiene-focused dental care in Sundarapuram, Coimbatore.
               </p>
@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             {/* Quick Links */}
             <div className="lg:col-span-2">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#D4D4D4]">
+              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#C5E1A5]">
                 Quick Links
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -82,7 +82,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             {/* Address & Contact (hidden below lg to keep mobile/tablet footer concise) */}
             <div className="hidden lg:col-span-3 lg:block">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#D4D4D4]">
+              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#C5E1A5]">
                 Address & Phone
               </h3>
               <p className="mt-4 text-sm leading-relaxed text-white/90">
@@ -90,7 +90,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <br />
                 {address.line2}
                 <br />
-                <span className="text-[#D4D4D4]/85">{address.landmark}</span>
+                <span className="text-[#C5E1A5]/85">{address.landmark}</span>
               </p>
               <div className="mt-3 space-y-1 text-sm text-white/90">
                 <p>
@@ -105,12 +105,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     {contact.landlineDisplay}
                   </a>
                 </p>
+                <p>
+                  Email:{' '}
+                  <a href={contact.emailHref} className="font-semibold hover:underline">
+                    {contact.email}
+                  </a>
+                </p>
               </div>
             </div>
 
             {/* Timings (hidden below lg to keep mobile/tablet footer concise) */}
             <div className="hidden lg:col-span-3 lg:block">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#D4D4D4]">
+              <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-[#C5E1A5]">
                 Timings
               </h3>
               <p className="mt-4 text-sm text-white/90">
@@ -128,7 +134,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Bottom Legal / Registration Bar */}
-          <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-6 text-xs text-[#E5E5E5]/80 sm:flex-row sm:items-center">
+          <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/15 pt-6 text-xs text-[#DCEDC8]/80 sm:flex-row sm:items-center">
             <p>{footer.copyright}</p>
             <p>{footer.registrationLine}</p>
           </div>

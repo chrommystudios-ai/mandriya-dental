@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { REVIEWS, type PatientReview } from '../data/reviews';
 import { IconStar } from './PremiumIcons';
-import { RevealWords, SectionEyebrow } from './VisualAssets';
+import { RevealWords } from './VisualAssets';
 
 interface ReviewsProps {
   scrollVelocityRef: React.MutableRefObject<number>;
@@ -9,7 +9,7 @@ interface ReviewsProps {
 }
 
 const ReviewCard: React.FC<{ review: PatientReview }> = ({ review }) => (
-  <article className="w-[310px] shrink-0 rounded-[22px] border border-[#616161]/20 bg-white/90 p-6 shadow-[0_14px_34px_-18px_rgba(64,64,64,0.16)] backdrop-blur-md sm:w-[360px]">
+  <article className="w-[310px] shrink-0 rounded-[22px] border border-[#7CB342]/22 bg-white/90 p-6 shadow-[0_14px_34px_-18px_rgba(124,179,66,0.2)] backdrop-blur-md sm:w-[360px]">
     <div className="flex items-baseline justify-between gap-2">
       <h3 className="font-display text-base font-semibold tracking-tight text-slate-900">
         {review.theme}
@@ -97,16 +97,15 @@ export const Reviews: React.FC<ReviewsProps> = ({
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
         <div>
-          <SectionEyebrow label="What Our Patients Say" />
           <h2
             id="reviews-heading"
             data-reveal-heading
-            className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl"
+            className="font-display text-3xl font-semibold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl"
           >
             <RevealWords
               segments={[
                 { text: 'Trusted by' },
-                { text: 'Patients', italic: true, className: 'text-[#616161]' },
+                { text: 'Patients', italic: true, className: 'text-[#7CB342]' },
                 { text: 'in Sundarapuram' },
               ]}
             />
@@ -126,11 +125,11 @@ export const Reviews: React.FC<ReviewsProps> = ({
           {/* Soft edge fade masks */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F8F8F8] to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F7FBF3] to-transparent sm:w-28"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F8F8F8] to-transparent sm:w-28"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F7FBF3] to-transparent sm:w-28"
           />
 
           {/* Row 1 -> moves left */}

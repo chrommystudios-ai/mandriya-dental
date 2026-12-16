@@ -10,7 +10,7 @@ interface UseScrollTimelineOptions {
 
 /**
  * Sets up global scroll-linked animations:
- * - Page backdrop transition from light grey (#F2F2F2) -> soft off-white grey (#F8F8F8)
+ * - Page backdrop transition from pale apple-green (#F1F8E9) -> soft off-white/green (#F7FBF3)
  * - Split-word masked heading reveals across all sections
  */
 export function useScrollTimeline({ reducedMotion }: UseScrollTimelineOptions) {
@@ -57,13 +57,13 @@ export function useScrollTimeline({ reducedMotion }: UseScrollTimelineOptions) {
         }
       });
 
-      // 2. Smooth page background shift: Hero (#F2F2F2) -> Services/Doctor/WhyUs (#F8F8F8 soft grey/white)
+      // 2. Smooth page background shift: Hero (#F1F8E9) -> Services/Doctor/WhyUs (#F7FBF3 soft green/white)
       if (!reducedMotion) {
         const bodyEl = document.body;
         const servicesSection = document.getElementById('services');
         if (servicesSection) {
           gsap.to(bodyEl, {
-            backgroundColor: '#F8F8F8',
+            backgroundColor: '#F7FBF3',
             ease: 'none',
             scrollTrigger: {
               trigger: servicesSection,

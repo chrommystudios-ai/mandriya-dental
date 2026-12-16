@@ -14,10 +14,10 @@ export const CLINIC_CONFIG = {
     'Comprehensive dental care for you and your family, with personalized treatment focused on your oral health, comfort and smile.',
 
   address: {
-    line1: 'No. 5 N/28, Madukkarai Road',
+    line1: 'No. 5N / 28, Madukkarai Road',
     line2: 'Sundarapuram, Coimbatore - 641024',
     landmark: 'Near Axis Bank, Madukkarai Road',
-    full: 'No. 5 N/28, Madukkarai Road, Sundarapuram, Coimbatore - 641024 (Near Axis Bank, Madukkarai Road)',
+    full: 'No. 5N / 28, Madukkarai Road, Sundarapuram, Coimbatore - 641024 (Near Axis Bank, Madukkarai Road)',
     // TODO: [CONFIRM] Replace with exact Google Maps place URL and embed URL for Mandriya Dental
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Mandriya+Dental+No.+5+N%2F28+Madukkarai+Road+Sundarapuram+Coimbatore+641024',
@@ -29,8 +29,12 @@ export const CLINIC_CONFIG = {
     mobileDisplay: '95003 97388',
     mobileRaw: '9500397388',
     mobileHref: 'tel:+919500397388',
-    landlineDisplay: '0422 4618388',
+    landlineDisplay: '0422 461 8388',
     landlineHref: 'tel:+914224618388',
+    email: 'mandriyadental@gmail.com',
+    emailHref: 'mailto:mandriyadental@gmail.com',
+    websiteDisplay: 'www.mandriyadental.com',
+    websiteHref: 'https://www.mandriyadental.com',
     whatsappNumber: '919500397388',
     whatsappDefaultMessage:
       "Hello, I'd like to book an appointment at Mandriya Dental",
@@ -54,14 +58,13 @@ export const CLINIC_CONFIG = {
 
   doctor: {
     name: 'Dr. A. Manoj',
-    qualification: 'BDS',
-    fullName: 'Dr. A. Manoj, BDS',
-    role: 'Consulting Dental Surgeon',
+    qualification: 'BDS, MDS',
+    fullName: 'Dr. A. Manoj, BDS, MDS',
+    role: 'Prosthodontist and Implantologist',
     registrationNumber: '30588',
     registrationLabel: 'Dental Council Reg. No. 30588',
-    bio: 'Led by Dr. A. Manoj, BDS, Mandriya Dental focuses on clear communication, gentle chairside care, and personalized treatment plans tailored to each patient’s oral health needs.',
-    // TODO: [CONFIRM] Replace placeholder in src/assets/doctor.jpg with Dr. A. Manoj's professional portrait
-    photoPath: null as string | null,
+    bio: 'Led by Dr. A. Manoj, BDS, MDS (Prosthodontist and Implantologist), Mandriya Dental focuses on clear communication, gentle chairside care, and personalized treatment plans tailored to each patient’s oral health needs.',
+    photoPath: '/Dr.Manoj.webp' as string | null,
   },
 
   whyChooseUs: [
@@ -70,30 +73,40 @@ export const CLINIC_CONFIG = {
       title: 'Personalized Dental Care',
       description: 'Treatment planned according to individual patient needs.',
       icon: 'heart-handshake' as const,
+      image: '/Why Us/1.webp',
+      imagePosition: 'object-[58%_22%]',
     },
     {
       id: 'professional',
       title: 'Professional Dental Care',
-      description: 'Led by Dr. A. Manoj, BDS.',
+      description: 'Led by Dr. A. Manoj, BDS, MDS — Prosthodontist and Implantologist.',
       icon: 'stethoscope' as const,
+      image: '/Why Us/2.webp',
+      imagePosition: 'object-[36%_center]',
     },
     {
       id: 'hygiene',
       title: 'Hygiene-Focused Environment',
       description: 'A clean, well-maintained clinic.',
       icon: 'shield-check' as const,
+      image: '/Why Us/3.webp',
+      imagePosition: 'object-[66%_center]',
     },
     {
       id: 'friendly',
       title: 'Patient-Friendly Approach',
       description: 'Friendly doctor and staff, helpful communication.',
       icon: 'smile' as const,
+      image: '/Why Us/4.webp',
+      imagePosition: 'object-[35%_18%]',
     },
     {
       id: 'booking',
       title: 'Easy Appointment Access',
       description: 'Book by call or WhatsApp.',
       icon: 'calendar-check' as const,
+      image: '/Why Us/5.webp',
+      imagePosition: 'object-[60%_center]',
     },
   ],
 
