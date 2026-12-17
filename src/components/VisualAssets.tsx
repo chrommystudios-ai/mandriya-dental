@@ -424,7 +424,7 @@ interface RevealWordsProps {
 
 /**
  * Splits heading text into masked word spans for ScrollTrigger word reveals,
- * while preserving mixed sans + italic serif typography.
+ * while preserving mixed sans + Playfair Display italic accent typography.
  */
 export const RevealWords: React.FC<RevealWordsProps> = ({ segments }) => {
   return (

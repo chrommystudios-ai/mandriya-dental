@@ -2,9 +2,90 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { motion, MotionConfig, useInView } from 'framer-motion';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import BlurText from './BlurText';
+import { IconStar } from './PremiumIcons';
 import { SlidingNumber } from './ui/sliding-number';
 
-const TARGET_PATIENTS = 3000;
+interface StatBadgeItem {
+  id: string;
+  target?: number;
+  suffix?: string;
+  stars?: number;
+  label: string;
+  srText: string;
+}
+
+const STAT_ITEMS: readonly StatBadgeItem[] = [
+  {
+    id: 'patients',
+    target: 3000,
+    suffix: '+',
+    label: 'Patients Attended',
+    srText: '3000+ Patients Attended',
+  },
+  {
+    id: 'rating',
+    stars: 5,
+    label: 'Star Rating',
+    srText: '5 Star Rating',
+  },
+  {
+    id: 'satisfaction',
+    target: 100,
+    suffix: '%',
+    label: 'Dental Satisfaction',
+    srText: '100% Dental Satisfaction',
+  },
+];
+
+interface CurvedSvgProps {
+  widthUnits: number;
+  mirrored: boolean;
+  className: string;
+}
+
+const CurvedSvg: React.FC<CurvedSvgProps> = ({
+  widthUnits,
+  mirrored,
+  className,
+}) => {
+  const uid = useId().replace(/:/g, '');
+  const curveGradId = `qs-curve-${uid}`;
+  const midX = widthUnits / 2;
+  const endX = widthUnits - 12;
+  const pathD = mirrored
+    ? `M12 26 Q${midX} -2 ${endX} 26`
+    : `M12 6 Q${midX} 34 ${endX} 6`;
+
+  return (
+    <svg
+      viewBox={`0 0 ${widthUnits} 32`}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={className}
+    >
+      <defs>
+        <linearGradient id={curveGradId} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#9CCC65" stopOpacity="0.15" />
+          <stop offset="20%" stopColor="#7CB342" stopOpacity="0.92" />
+          <stop offset="50%" stopColor="#689F38" stopOpacity="1" />
+          <stop offset="80%" stopColor="#7CB342" stopOpacity="0.92" />
+          <stop offset="100%" stopColor="#9CCC65" stopOpacity="0.15" />
+        </linearGradient>
+      </defs>
+      <motion.path
+        d={pathD}
+        stroke={`url(#${curveGradId})`}
+        strokeWidth={2.5}
+        strokeLinecap="round"
+        initial={{ pathLength: 0, opacity: 0 }}
+        whileInView={{ pathLength: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </svg>
+  );
+};
 
 interface CurvedAccentLineProps {
   mirrored?: boolean;
@@ -14,54 +95,31 @@ interface CurvedAccentLineProps {
 const CurvedAccentLine: React.FC<CurvedAccentLineProps> = ({
   mirrored = false,
   className = '',
-}) => {
-  const uid = useId().replace(/:/g, '');
-  const curveGradId = `qs-curve-${uid}`;
-  const pathD = mirrored ? 'M12 22 Q180 0 348 22' : 'M12 6 Q180 28 348 6';
-
-  return (
-    <MotionConfig reducedMotion="user">
-      <svg
-        viewBox="0 0 360 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className={`h-6 w-52 sm:w-72 md:w-80 ${className}`}
-      >
-        <defs>
-          <linearGradient id={curveGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#9CCC65" stopOpacity="0.15" />
-            <stop offset="20%" stopColor="#7CB342" stopOpacity="0.92" />
-            <stop offset="50%" stopColor="#689F38" stopOpacity="1" />
-            <stop offset="80%" stopColor="#7CB342" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#9CCC65" stopOpacity="0.15" />
-          </linearGradient>
-        </defs>
-        <motion.path
-          d={pathD}
-          stroke={`url(#${curveGradId})`}
-          strokeWidth={2.5}
-          strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          whileInView={{ pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </svg>
-    </MotionConfig>
-  );
-};
+}) => (
+  <MotionConfig reducedMotion="user">
+    <CurvedSvg
+      widthUnits={360}
+      mirrored={mirrored}
+      className={`h-6 w-56 sm:w-80 md:hidden ${className}`}
+    />
+    <CurvedSvg
+      widthUnits={860}
+      mirrored={mirrored}
+      className={`hidden h-8 w-[580px] md:block lg:w-[860px] ${className}`}
+    />
+  </MotionConfig>
+);
 
 /**
  * Open editorial promise section directly beneath the Hero section,
- * rendered in Instrument Serif italic on the page backdrop with BlurText animations
- * and an animated 3000+ patients attended counter.
+ * rendered in Playfair Display italic on the page backdrop with BlurText animations
+ * and animated clinic trust stats (3000+ patients attended, 5 star rating, 100% dental satisfaction).
  */
 export const QualityStatement: React.FC = () => {
   const statRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(statRef, { once: true, amount: 0.35 });
   const reducedMotion = useReducedMotion();
-  const [patientCount, setPatientCount] = useState(0);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     if (!isInView || reducedMotion) return;
@@ -71,10 +129,10 @@ export const QualityStatement: React.FC = () => {
     let rafId = 0;
 
     const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setPatientCount(Math.round(TARGET_PATIENTS * eased));
-      if (progress < 1) {
+      const linear = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - linear, 3);
+      setProgress(eased);
+      if (linear < 1) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
@@ -83,7 +141,7 @@ export const QualityStatement: React.FC = () => {
     return () => window.cancelAnimationFrame(rafId);
   }, [isInView, reducedMotion]);
 
-  const displayedCount = reducedMotion ? TARGET_PATIENTS : patientCount;
+  const effectiveProgress = reducedMotion ? 1 : progress;
 
   return (
     <section
@@ -122,30 +180,62 @@ export const QualityStatement: React.FC = () => {
 
         <CurvedAccentLine className="mt-4 sm:mt-5" />
 
-        <motion.div
+        <div
           ref={statRef}
-          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.6,
-            delay: reducedMotion ? 0 : 0.35,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="mt-3 inline-flex items-center gap-3 rounded-full border border-[#7CB342]/25 bg-white/85 px-6 py-2.5 shadow-[0_12px_30px_-14px_rgba(62,107,28,0.25)] backdrop-blur-sm sm:mt-3.5"
+          className="mt-3 flex flex-wrap items-center justify-center gap-2.5 sm:mt-3.5 sm:gap-3.5"
         >
-          <span
-            className="inline-flex items-center font-display text-xl font-bold tracking-tight text-slate-900 tabular-nums sm:text-2xl"
-            aria-label="3000 plus"
-          >
-            <SlidingNumber value={displayedCount} />
-            <span className="ml-0.5 text-[#7CB342]">+</span>
-          </span>
-          <span className="h-4 w-px bg-[#7CB342]/25" aria-hidden="true" />
-          <span className="font-sans text-sm font-medium text-slate-700 sm:text-base">
-            Patients Attended
-          </span>
-        </motion.div>
+          {STAT_ITEMS.map((stat, idx) => {
+            const currentValue =
+              stat.target !== undefined ? Math.round(stat.target * effectiveProgress) : null;
+
+            return (
+              <motion.div
+                key={stat.id}
+                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                animate={
+                  reducedMotion || isInView
+                    ? { opacity: 1, y: 0 }
+                    : { opacity: 0, y: 12 }
+                }
+                transition={{
+                  duration: reducedMotion ? 0 : 0.6,
+                  delay: reducedMotion ? 0 : 0.35 + idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="inline-flex items-center gap-3 rounded-full border border-[#7CB342]/25 bg-white/85 px-5 py-2.5 shadow-[0_12px_30px_-14px_rgba(62,107,28,0.25)] backdrop-blur-sm sm:px-6"
+              >
+                <span className="sr-only">{stat.srText}</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-7 items-center font-display text-xl font-bold tracking-tight text-slate-900 tabular-nums sm:h-8 sm:text-2xl"
+                >
+                  {currentValue !== null && <SlidingNumber value={currentValue} />}
+                  {stat.suffix && (
+                    <span className="ml-0.5 text-[#7CB342]">{stat.suffix}</span>
+                  )}
+                  {stat.stars && (
+                    <span
+                      className={`${
+                        currentValue !== null ? 'ml-1.5 ' : ''
+                      }inline-flex items-center gap-0.5 text-amber-400`}
+                    >
+                      {Array.from({ length: stat.stars }).map((_, starIdx) => (
+                        <IconStar key={starIdx} className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+                      ))}
+                    </span>
+                  )}
+                </span>
+                <span className="h-4 w-px bg-[#7CB342]/25" aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  className="font-sans text-sm font-medium text-slate-700 sm:text-base"
+                >
+                  {stat.label}
+                </span>
+              </motion.div>
+            );
+          })}
+        </div>
 
         <CurvedAccentLine mirrored className="mt-3 sm:mt-3.5" />
       </div>
