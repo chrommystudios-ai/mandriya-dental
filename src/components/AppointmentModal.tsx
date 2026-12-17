@@ -5,7 +5,9 @@ import { buildWhatsAppLink, CLINIC_CONFIG } from '../data/config';
 import { SERVICES } from '../data/services';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { IconArrowUpRight } from './PremiumIcons';
+import { DatePicker } from './DatePicker';
 import { ServiceSelect } from './ServiceSelect';
+import { formatAppointmentDate } from '../utils/date';
 
 interface AppointmentModalProps {
   isOpen: boolean;
@@ -100,7 +102,9 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
       "Hello, I'd like to book an appointment at Mandriya Dental.",
       `Name: ${name.trim()}`,
       `Phone: ${phone.trim()}`,
-      preferredDate ? `Preferred Date: ${preferredDate}` : null,
+      preferredDate
+        ? `Preferred Date: ${formatAppointmentDate(preferredDate) || preferredDate}`
+        : null,
       `Service: ${service}`,
       message.trim() ? `Message: ${message.trim()}` : null,
     ].filter(Boolean);
@@ -715,12 +719,10 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   >
                     Preferred Date
                   </label>
-                  <input
+                  <DatePicker
                     id="appt-date"
-                    type="date"
                     value={preferredDate}
-                    onChange={(e) => setPreferredDate(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#7CB342] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#7CB342]/20"
+                    onChange={setPreferredDate}
                   />
                 </div>
 
