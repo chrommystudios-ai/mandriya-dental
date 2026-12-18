@@ -134,7 +134,7 @@ export const Services: React.FC<ServicesProps> = ({
       <article
         key={service.id}
         style={{ contain: 'layout style paint' }}
-        className="service-card-item group relative flex h-[430px] w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] border border-white/90 bg-white shadow-[0_22px_48px_-12px_rgba(22,50,8,0.36),0_8px_18px_-6px_rgba(36,74,14,0.22)] will-change-transform transition-shadow duration-300 hover:shadow-[0_28px_56px_-12px_rgba(18,44,6,0.44),0_12px_24px_-6px_rgba(32,68,12,0.26)] sm:h-[450px] sm:w-[335px] lg:h-[446px] lg:w-[355px] xl:h-[466px] xl:w-[365px]"
+        className="service-card-item relative flex h-[430px] w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-[24px] border border-white/90 bg-white shadow-[0_22px_48px_-12px_rgba(22,50,8,0.36),0_8px_18px_-6px_rgba(36,74,14,0.22)] will-change-transform sm:h-[450px] sm:w-[335px] lg:h-[446px] lg:w-[355px] xl:h-[466px] xl:w-[365px]"
       >
         {/* Top Text Content */}
         <div className="relative z-10 min-h-[134px] px-6 pt-5 pb-2 sm:min-h-[142px]">
@@ -200,14 +200,14 @@ export const Services: React.FC<ServicesProps> = ({
             whileTap={reducedMotion ? undefined : { scale: 0.98 }}
             type="button"
             onClick={() => onSelectService(service.title)}
-            className="group/btn relative isolate flex w-full items-center justify-between gap-2.5 overflow-hidden rounded-full bg-[#F1F8E9] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-[#3E6B1C] shadow-none transition-[color,box-shadow] duration-300 group-hover:text-white group-hover:shadow-[0_8px_20px_-6px_rgba(124,179,66,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CB342] focus-visible:ring-offset-2 sm:py-2 sm:pl-6 sm:pr-2"
+            className="group relative isolate flex w-full items-center justify-between gap-2.5 overflow-hidden rounded-full bg-[#F1F8E9] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-[#3E6B1C] shadow-none transition-[color,box-shadow] duration-300 hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(124,179,66,0.55)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7CB342] focus-visible:ring-offset-2 sm:py-2 sm:pl-6 sm:pr-2"
           >
             <span
               aria-hidden="true"
               className="absolute inset-0 -z-10 origin-left scale-x-0 rounded-full bg-[#7CB342] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
             />
             <span>Book Appointment</span>
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7CB342] text-white transition-all duration-300 group-hover:bg-white group-hover:text-[#7CB342] group-hover/btn:rotate-45 sm:h-8 sm:w-8">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7CB342] text-white transition-all duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-[#7CB342] sm:h-8 sm:w-8">
               <IconArrowUpRight className="h-4 w-4" />
             </span>
           </motion.button>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { CLINIC_CONFIG } from '../data/config';
+import { IconArrowUpRight, IconInstagram } from './PremiumIcons';
 
 interface FooterProps {
   onNavigate?: (href: string) => void;
@@ -58,6 +59,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 {CLINIC_CONFIG.fullName} — {CLINIC_CONFIG.tagline}. Comprehensive,
                 hygiene-focused dental care in Sundarapuram, Coimbatore.
               </p>
+              <a
+                href={contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Mandriya Dental on Instagram (@mandriya_dental)"
+                className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:border-[#C5E1A5]/60 hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5E1A5]"
+              >
+                <IconInstagram className="h-4 w-4 text-[#C5E1A5]" />
+                <span>{contact.instagramHandle}</span>
+                <IconArrowUpRight className="h-3.5 w-3.5 text-[#C5E1A5]/85" />
+              </a>
             </div>
 
             {/* Quick Links */}

@@ -136,6 +136,23 @@ export const IconClock: React.FC<IconProps> = ({ className = 'h-5 w-5' }) => (
   </svg>
 );
 
+export const IconInstagram: React.FC<IconProps> = ({ className = 'h-4 w-4' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.65}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="currentColor" fillOpacity="0.12" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+  </svg>
+);
+
 export const IconStar: React.FC<IconProps> = ({ className = 'h-4 w-4' }) => (
   <svg
     viewBox="0 0 24 24"

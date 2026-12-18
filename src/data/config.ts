@@ -78,6 +78,8 @@ export const CLINIC_CONFIG = {
     emailHref: 'mailto:mandriyadental@gmail.com',
     websiteDisplay: 'www.mandriyadental.com',
     websiteHref: 'https://www.mandriyadental.com',
+    instagramHandle: '@mandriya_dental',
+    instagramUrl: 'https://www.instagram.com/mandriya_dental/',
     whatsappNumber: '919500397388',
     whatsappDefaultMessage:
       "Hello, I'd like to book an appointment at Mandriya Dental",
